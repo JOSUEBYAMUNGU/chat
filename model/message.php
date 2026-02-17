@@ -40,8 +40,12 @@ $temps=date('H:i:s');
 
     @$user_id = $show['user_id'];
 
+
+  // 
+$notif=$receiver ["nom"];
+  
     $insert_notif = $pdo -> prepare("INSERT INTO notification(user_id,notif_title,notif_content) VALUES(?,'Message',?)");
-    $insert_notif -> execute([$id,"Vous avez recu un message de $receiver_id"]);
+    $insert_notif -> execute([$id,"Vous avez recu un message de $notif"]);
     
     header("location: index.php?route=message&id=$receiver_id");
     

@@ -33,9 +33,9 @@ if(isset($_POST['modifier'])){
     $prenom = $_POST['prenom'];
     $phone = $_POST['phone'];
     $bio = $_POST['bio'];
-
-    $update_profile = $pdo -> prepare("UPDATE users SET nom=?, prenom=?, numero_telephone=?, description=? WHERE id=?");
-    $update_profile -> execute([$nom, $prenom, $phone, $bio, $id]);
+$adresse=$_POST["adresse"];
+    $update_profile = $pdo -> prepare("UPDATE users SET nom=?, prenom=?, numero_telephone=?, description=?,adresse=? WHERE id=?");
+    $update_profile -> execute([$nom, $prenom, $phone, $bio,$adresse, $id]);
     header("location: index.php?route=profile");
 }
 

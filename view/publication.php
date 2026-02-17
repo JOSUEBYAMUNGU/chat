@@ -177,26 +177,28 @@
     height: 2px;
     background: var(--accent);
   }
-   .chat-action-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: var(--text);
-            font-size: 1.1rem;
-            text-decoration: none;
-        }
 
-        .chat-action-btn:hover {
-            background: rgba(0, 217, 255, 0.1);
-            color: var(--accent);
-            transform: translateY(-3px);
-        }
+  .chat-action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text);
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+
+  .chat-action-btn:hover {
+    background: rgba(0, 217, 255, 0.1);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+
   .user-profile {
     display: flex;
     align-items: center;
@@ -873,11 +875,11 @@
         <i class="fas fa-bell"></i>
         <span>Notification</span>
       </a>
-       <a href="index.php?route=deconnexion">
+      <a href="index.php?route=deconnexion">
         <i class="fa-solid fa-right-bracket"></i>
         <span>Se deconnecter</span>
       </a>
-      
+
     </nav>
 
     <a href="index.php?route=profile" class="user-profile">
@@ -891,12 +893,12 @@
       </div>
       <?php endif;?>
       <div class="username"><?= $affiches['nom']?> <?= $affiches['prenom']?></div>
-      
+
     </a>
-    
-        <a href="index.php?route=parametre" class="chat-action-btn" title="Paramètres">
-            <i class="fas fa-cog"></i>
-        </a>
+
+    <a href="index.php?route=parametre" class="chat-action-btn" title="Paramètres">
+      <i class="fas fa-cog"></i>
+    </a>
 
   </header>
 
@@ -950,7 +952,7 @@
       </div>
 
       <!-- Tendances -->
-      <div class="trending-card">
+      <!-- <div class="trending-card">
         <h3>
           <i class="fas fa-fire"></i>
           Tendances
@@ -997,7 +999,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <!-- Zone de contenu -->

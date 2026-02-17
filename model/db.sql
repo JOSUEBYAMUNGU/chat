@@ -1,4 +1,4 @@
--- Active: 1768382692278@@127.0.0.1@3306@ganinfo
+-- Active: 1768382692278@@127.0.0.1@3306@friends_chat
 CREATE DATABASE friends_chat;
 USE friends_chat;
 CREATE TABLE users (
@@ -11,7 +11,8 @@ CREATE TABLE users (
     numero_telephone VARCHAR(200),
     genre ENUM('masculin','feminin') NOT NULL,
     password VARCHAR(200) NOT NULL,
-    date DATETIME DEFAULT CURRENT_TIMESTAMP
+    date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    adresse VARCHAR(50) NULL
 );
 DROP TABLE users;
 SELECT * FROM users;

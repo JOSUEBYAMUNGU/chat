@@ -128,26 +128,27 @@
     top: 0;
     z-index: 100;
   }
-     .chat-action-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: var(--text);
-            font-size: 1.1rem;
-            text-decoration: none;
-        }
 
-        .chat-action-btn:hover {
-            background: rgba(0, 217, 255, 0.1);
-            color: var(--accent);
-            transform: translateY(-3px);
-        }
+  .chat-action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text);
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+
+  .chat-action-btn:hover {
+    background: rgba(0, 217, 255, 0.1);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
 
   .logo {
     display: flex;
@@ -1168,12 +1169,12 @@
         ?> <?= $utilisateur["prenom"]?>
         </div>
         <a href="index.php?route=parametre" class="chat-action-btn" title="Paramètres">
-            <i class="fas fa-cog"></i>
+          <i class="fas fa-cog"></i>
         </a>
       </div>
-      
+
     </div>
-    
+
   </header>
 
   <!-- Contenu principal -->
@@ -1217,46 +1218,48 @@
 
             <div class="profile-title" id="profileTitle"><?= $utilisateur["numero_telephone"]?></div>
 
-            <form action="" method="post" enctype="multipart/form-data">
-              <label for="file">inserer une photo</label>
-              <input type="file" name="profil" id="file" style="display:none ;">
-              <button type="submit" name="submit">confirmer</button>
-            </form>
+
+            <!-- <button type="submit" name="submit">confirmer</button> -->
+
             <p class="profile-bio" id="profileBio">
               <?= $utilisateur["description"]?>
             </p>
 
             <div class="profile-stats">
               <div class="stat-item">
-                <div class="stat-number" id="postsCount">24</div>
+                <div class="stat-number" id="postsCount">?</div>
                 <div class="stat-label">Publications</div>
               </div>
               <div class="stat-item">
-                <div class="stat-number" id="friendsCount">156</div>
+                <div class="stat-number" id="friendsCount">?</div>
                 <div class="stat-label">Amis</div>
               </div>
               <div class="stat-item">
-                <div class="stat-number" id="likesCount">892</div>
+                <div class="stat-number" id="likesCount">?</div>
                 <div class="stat-label">J'aime</div>
               </div>
             </div>
+            <form action="" method="post" enctype="multipart/form-data">
+              <label for="file" class="profile-btn primary">changer votre photo de profil</label>
+              <input type="file" name="profil" id="file" style="display:none ;">
+              <p>.</p>
+              <div class="profile-actions">
 
-            <div class="profile-actions">
-              <button class="profile-btn primary" id="editProfileBtn">
-                <i class="fas fa-edit"></i>
-                Modifier le profil
-              </button>
-              <button class="profile-btn secondary" id="changeAvatarBtn">
+                <button class="profile-btn primary" id="editProfileBtn" type="submit" name="submit">
+                  <i class="fas fa-edit"></i>
+                  confirmer le profil
+                </button>
+                <!-- <button class="profile-btn secondary" id="changeAvatarBtn">
                 <i class="fas fa-user-edit"></i>
                 Changer l'avatar
               </button>
               <button class="profile-btn secondary" id="changeStatusBtn">
                 <i class="fas fa-circle"></i>
                 Modifier le statut
-              </button>
-            </div>
+              </button> -->
+              </div>
           </div>
-
+          </form>
           <!-- Informations personnelles -->
           <div class="info-card">
             <h3>
@@ -1291,7 +1294,7 @@
                 </div>
                 <div class="info-content">
                   <div class="info-label">Localisation</div>
-                  <div class="info-value" id="infoLocation">Paris, France</div>
+                  <div class="info-value" id="infoLocation"><?= $utilisateur["adresse"] ?></div>
                 </div>
               </div>
 
@@ -1301,7 +1304,7 @@
                 </div>
                 <div class="info-content">
                   <div class="info-label">Entreprise</div>
-                  <div class="info-value" id="infoCompany">Nexus Technologies</div>
+                  <div class="info-value" id="infoCompany">?</div>
                 </div>
               </div>
 
@@ -1511,23 +1514,24 @@
                       <i class="fas fa-briefcase"></i>
                       Titre professionnel
                     </label>
-                    <input type="text" class="form-input" id="settingsTitle" value="Développeur Full Stack">
+                    <input type="text" class="form-input" id="settingsTitle" value="?">
                   </div>
 
-                  <div class="form-group">
+                  <!-- <div class="form-group">
                     <label class="form-label">
                       <i class="fas fa-building"></i>
                       Entreprise
                     </label>
                     <input type="text" class="form-input" id="settingsCompany" value="Nexus Technologies">
-                  </div>
+                  </div> -->
 
                   <div class="form-group">
                     <label class="form-label">
                       <i class="fas fa-map-marker-alt"></i>
                       Localisation
                     </label>
-                    <input type="text" class="form-input" id="settingsLocation" value="Paris, France">
+                    <input type="text" class="form-input" id="settingsLocation" name="adresse"
+                      value="<?= $utilisateur["adresse"] ?>">
                   </div>
 
                   <div class="form-group">
