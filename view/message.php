@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus Chat | Interface de communication futuriste</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>SparkNET | Interface de communication futuriste</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
   * {
@@ -38,6 +38,8 @@
     background-image:
       radial-gradient(circle at 20% 30%, rgba(0, 217, 255, 0.05) 0%, transparent 20%),
       radial-gradient(circle at 80% 70%, rgba(0, 217, 255, 0.05) 0%, transparent 20%);
+    height: 100vh;
+    overflow: hidden;
   }
 
   .grid-background {
@@ -114,41 +116,47 @@
     opacity: 0.05;
   }
 
+  /* Header avec navigation responsive améliorée */
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 5%;
-    background-color: rgba(10, 14, 23, 0.9);
+    padding: 12px 5%;
+    background-color: rgba(10, 14, 23, 0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(0, 217, 255, 0.1);
     position: sticky;
     top: 0;
     z-index: 100;
+    gap: 15px;
+    flex-shrink: 0;
+    height: 70px;
   }
 
   .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 1.8rem;
-    font-weight: 700;
+    gap: 10px;
+    font-size: 1.6rem;
+    font-weight: 800;
     color: var(--accent);
     text-shadow: 0 0 10px var(--accent-glow);
     text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 1px;
   }
 
   .logo i {
-    font-size: 2.2rem;
+    font-size: 2rem;
     filter: drop-shadow(0 0 5px var(--accent));
   }
 
+  /* Navigation desktop */
   .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 25px;
+    flex-wrap: wrap;
   }
-
-
 
   .nav-links a {
     color: var(--text);
@@ -160,10 +168,13 @@
     transition: all 0.3s ease;
     padding: 8px 0;
     position: relative;
+    font-size: 0.95rem;
+    white-space: nowrap;
   }
 
   .nav-links a:hover {
     color: var(--accent);
+    transform: translateY(-2px);
   }
 
   .nav-links a.active {
@@ -178,28 +189,44 @@
     width: 100%;
     height: 2px;
     background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
   }
 
+  /* Menu burger pour mobile */
+  .menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .menu-toggle:hover {
+    transform: scale(1.1);
+    text-shadow: 0 0 10px var(--accent-glow);
+  }
 
   .header-controls {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
   }
 
   .status-indicator {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 15px;
+    padding: 6px 12px;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 20px;
     cursor: pointer;
     transition: all 0.3s ease;
+    white-space: nowrap;
   }
 
   .status-indicator:hover {
     background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
   }
 
   .status-dot {
@@ -218,38 +245,67 @@
   .user-profile {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     cursor: pointer;
     text-decoration: none;
     color: azure;
+    white-space: nowrap;
   }
 
   .avatar {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--accent), #0099cc);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    overflow: hidden;
   }
 
   .username {
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 
+  .chat-action-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text);
+    font-size: 1rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .chat-action-btn:hover {
+    background: rgba(0, 217, 255, 0.1);
+    color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  /* Main container */
   .main-container {
     display: flex;
     flex: 1;
     overflow: hidden;
     padding: 0;
+    height: calc(100vh - 70px);
+    position: relative;
   }
 
+  /* Sidebar avec contacts - VISIBLE PAR DÉFAUT */
   .sidebar {
-    width: 300px;
+    width: 320px;
     background-color: rgba(26, 31, 46, 0.7);
     border-right: 1px solid rgba(0, 217, 255, 0.1);
     display: flex;
@@ -257,11 +313,14 @@
     overflow: hidden;
     backdrop-filter: blur(10px);
     flex-shrink: 0;
+    transition: transform 0.3s ease;
+    height: 100%;
   }
 
   .sidebar-header {
     padding: 20px;
     border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+    flex-shrink: 0;
   }
 
   .search-bar {
@@ -271,6 +330,12 @@
     border-radius: 8px;
     padding: 10px 15px;
     gap: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .search-bar:focus-within {
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
   }
 
   .search-bar i {
@@ -290,7 +355,6 @@
     color: var(--text-dim);
   }
 
-  .channels-list,
   .contacts-list {
     flex: 1;
     overflow-y: auto;
@@ -299,14 +363,13 @@
 
   .section-title {
     padding: 0 20px 10px;
-    color: var(--text-dim);
+    color: var(--accent);
     font-size: 0.8rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
 
-  .channel-item,
   .contact-item {
     display: flex;
     align-items: center;
@@ -316,74 +379,81 @@
     transition: all 0.3s ease;
     text-decoration: none;
     color: azure;
+    border-left: 3px solid transparent;
   }
 
-  .channel-item:hover,
   .contact-item:hover {
     background: rgba(255, 255, 255, 0.05);
+    transform: translateX(5px);
   }
 
-  .channel-item.active,
   .contact-item.active {
     background: rgba(0, 217, 255, 0.1);
     border-left: 3px solid var(--accent);
   }
 
-  .channel-icon,
   .contact-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 217, 255, 0.1);
-    color: var(--accent);
+    background: linear-gradient(135deg, var(--accent), #0099cc);
+    color: var(--primary);
+    font-weight: 700;
     font-size: 1.2rem;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
   }
 
-  .contact-avatar {
-    border-radius: 50%;
-    position: relative;
+  .contact-avatar span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
   }
 
   .contact-status {
     position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 10px;
-    height: 10px;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     border: 2px solid var(--secondary);
   }
 
   .status-online {
     background-color: var(--online);
-    box-shadow: 0 0 5px var(--online);
+    box-shadow: 0 0 8px var(--online);
   }
 
   .status-away {
     background-color: var(--away);
-    box-shadow: 0 0 5px var(--away);
+    box-shadow: 0 0 8px var(--away);
   }
 
   .status-offline {
     background-color: var(--offline);
-    box-shadow: 0 0 5px var(--offline);
+    box-shadow: 0 0 8px var(--offline);
   }
 
-  .channel-info,
   .contact-info {
     flex: 1;
+    min-width: 0;
   }
 
-  .channel-name,
   .contact-name {
     font-weight: 600;
     margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .last-message,
   .contact-status-text {
     font-size: 0.8rem;
     color: var(--text-dim);
@@ -392,40 +462,31 @@
     text-overflow: ellipsis;
   }
 
-  .message-time,
-  .unread-count {
+  .message-time {
     font-size: 0.7rem;
     color: var(--text-dim);
+    white-space: nowrap;
   }
 
-  .unread-count {
-    background: var(--accent);
-    color: var(--primary);
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.7rem;
-  }
-
+  /* Chat container - Structure modifiée pour input fixe */
   .chat-container {
     flex: 1;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    height: 85vh;
+    background: rgba(26, 31, 46, 0.3);
+    height: 100%;
+    position: relative;
   }
 
   .chat-header {
-    padding: 20px;
+    padding: 15px 20px;
     border-bottom: 1px solid rgba(0, 217, 255, 0.1);
     display: flex;
     align-items: center;
     gap: 15px;
     background: rgba(26, 31, 46, 0.5);
+    flex-shrink: 0;
   }
 
   .chat-header-info {
@@ -449,43 +510,23 @@
 
   .chat-actions {
     display: flex;
-    gap: 15px;
+    gap: 10px;
   }
 
-  .chat-action-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    color: var(--text);
-    font-size: 1.1rem;
-    text-decoration: none;
-  }
-
-  .chat-action-btn:hover {
-    background: rgba(0, 217, 255, 0.1);
-    color: var(--accent);
-    transform: translateY(-3px);
-  }
-
-  .messages-container {
+  /* Zone des messages - avec hauteur calculée pour laisser place à l'input fixe */
+  .messages-wrapper {
     flex: 1;
     overflow-y: auto;
     padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    margin-bottom: 13vh;
+    scroll-behavior: smooth;
   }
 
   .message-date {
     text-align: center;
-    color: var(--text-dim);
+    color: var(--accent);
     font-size: 0.8rem;
     margin: 10px 0;
     position: relative;
@@ -542,14 +583,8 @@
     justify-content: center;
     font-weight: 700;
     flex-shrink: 0;
-  }
-
-  .user-message .message-avatar {
+    overflow: hidden;
     background: linear-gradient(135deg, var(--accent), #0099cc);
-  }
-
-  .other-message .message-avatar {
-    background: linear-gradient(135deg, #8a2be2, #4b0082);
   }
 
   .message-content {
@@ -607,26 +642,26 @@
     color: var(--accent);
   }
 
+  /* Message input - FIXE EN BAS */
   .message-input-container {
-    padding: 20px;
+    padding: 15px 20px;
     border-top: 1px solid rgba(0, 217, 255, 0.1);
-    background: rgba(26, 31, 46, 0.5);
-    display: flex;
-    position: fixed;
-    margin-top: 77vh;
-    width: 100vw;
+    background: rgba(26, 31, 46, 0.95);
+    backdrop-filter: blur(10px);
+    flex-shrink: 0;
+    width: 100%;
   }
 
   .input-area {
     display: flex;
     align-items: center;
     gap: 15px;
-    width: 70vw;
+    width: 100%;
   }
 
   .input-tools {
     display: flex;
-    gap: 10px;
+    gap: 8px;
   }
 
   .input-tool {
@@ -645,6 +680,7 @@
   .input-tool:hover {
     background: rgba(0, 217, 255, 0.1);
     color: var(--accent);
+    transform: translateY(-2px);
   }
 
   .message-input {
@@ -689,14 +725,199 @@
     transform: scale(0.95);
   }
 
-  /* Responsive */
-  @media (max-width: 768px) {
+  /* Bouton pour afficher/masquer la sidebar sur mobile - ORGANISÉ */
+  .sidebar-toggle {
+    display: none;
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #0099cc);
+    color: var(--primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 99;
+    box-shadow: 0 0 20px var(--accent-glow);
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .sidebar-toggle:hover {
+    transform: scale(1.1);
+  }
+
+  /* Style pour le bouton dans le message d'accueil */
+  .welcome-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--accent), #0099cc);
+    color: var(--primary);
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px var(--accent-glow);
+    margin-top: 20px;
+  }
+
+  .welcome-contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px var(--accent-glow);
+  }
+
+  /* Flèche pour remonter en haut */
+  .scroll-top-btn {
+    position: fixed;
+    bottom: 160px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 98;
+    box-shadow: 0 0 15px var(--accent-glow);
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: none;
+    display: none;
+  }
+
+  .scroll-top-btn.show {
+    display: flex;
+  }
+
+  .scroll-top-btn:hover {
+    transform: scale(1.1);
+  }
+
+  /* Responsive Design */
+
+  /* Desktop moyen */
+  @media (max-width: 1200px) {
     .sidebar {
+      width: 280px;
+    }
+  }
+
+  /* Tablette paysage */
+  @media (max-width: 1024px) {
+    .sidebar {
+      width: 260px;
+    }
+
+    .nav-links {
+      gap: 15px;
+    }
+
+    .nav-links a span {
+      display: none;
+    }
+
+    .nav-links a i {
+      font-size: 1.2rem;
+    }
+  }
+
+  /* Tablette portrait */
+  @media (max-width: 880px) {
+    header {
+      flex-wrap: wrap;
+      padding: 10px 5%;
+      height: auto;
+      min-height: 60px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      order: 0;
+    }
+
+    .menu-toggle {
+      display: block;
+      order: 1;
+    }
+
+    .nav-links {
+      display: none;
       width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 0;
+      background-color: rgba(10, 14, 23, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      margin-top: 10px;
+      order: 3;
+    }
+
+    .nav-links.show {
+      display: flex;
+    }
+
+    .nav-links a {
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      justify-content: center;
+    }
+
+    .nav-links a span {
+      display: inline-block;
+    }
+
+    .nav-links a.active::after {
+      width: 30%;
+      left: 35%;
+    }
+
+    .header-controls {
+      order: 2;
+    }
+
+    .status-indicator {
+      padding: 6px 10px;
+    }
+
+    .status-text {
+      display: none;
+    }
+
+    .username {
+      display: none;
+    }
+
+    .main-container {
+      height: calc(100vh - 60px);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .main-container {
+      position: relative;
+    }
+
+    .sidebar {
       position: absolute;
       left: 0;
-      top: 70px;
-      height: calc(100vh - 70px);
+      top: 0;
+      width: 85%;
+      max-width: 320px;
+      height: 100%;
       z-index: 90;
       transform: translateX(-100%);
       transition: transform 0.3s ease;
@@ -706,31 +927,143 @@
       transform: translateX(0);
     }
 
-    .username {
-      display: none;
+    .sidebar-toggle {
+      display: flex;
+      bottom: 90px;
+      right: 15px;
+      width: 55px;
+      height: 55px;
+      font-size: 1.3rem;
+    }
+
+    .chat-header {
+      padding: 12px 15px;
+    }
+
+    .chat-title {
+      font-size: 1.1rem;
+    }
+
+    .chat-actions {
+      gap: 5px;
+    }
+
+    .chat-action-btn {
+      width: 35px;
+      height: 35px;
+      font-size: 0.9rem;
     }
 
     .message {
       max-width: 85%;
     }
 
+    .input-tools {
+      display: none;
+    }
+
+    .message-input {
+      padding: 10px 15px;
+      font-size: 0.9rem;
+    }
+
+    .send-button {
+      width: 45px;
+      height: 45px;
+      font-size: 1rem;
+    }
+
     .floating-element {
       display: none;
     }
+
+    .message-input-container {
+      padding: 10px 15px;
+    }
+
+    .scroll-top-btn {
+      bottom: 155px;
+      right: 15px;
+      width: 45px;
+      height: 45px;
+      font-size: 1rem;
+    }
   }
 
-  .mobile-menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--text);
-    font-size: 1.5rem;
-    cursor: pointer;
+  /* Petit mobile */
+  @media (max-width: 480px) {
+    .logo {
+      font-size: 1.2rem;
+    }
+
+    .logo i {
+      font-size: 1.5rem;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      font-size: 0.9rem;
+    }
+
+    .sidebar {
+      width: 90%;
+    }
+
+    .contact-item {
+      padding: 10px 15px;
+    }
+
+    .contact-avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+    }
+
+    .message {
+      max-width: 90%;
+    }
+
+    .message-bubble {
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .sidebar-toggle {
+      bottom: 80px;
+      right: 10px;
+      width: 50px;
+      height: 50px;
+      font-size: 1.2rem;
+    }
+
+    .scroll-top-btn {
+      bottom: 140px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      font-size: 0.9rem;
+    }
+
+    .message-input-container {
+      padding: 8px 12px;
+    }
   }
 
-  @media (max-width: 768px) {
-    .mobile-menu-btn {
-      display: block;
+  /* Support des écrans tactiles */
+  @media (hover: none) and (pointer: coarse) {
+    .contact-item:hover {
+      background: none;
+      transform: none;
+    }
+
+    .contact-item:active {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .input-tool:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
     }
   }
   </style>
@@ -745,19 +1078,25 @@
   <div class="floating-element"></div>
   <div class="floating-element"></div>
 
-  <!-- Header -->
+  <!-- Header avec navigation responsive -->
   <header>
     <a href="index.php" class="logo">
       <i class="fas fa-comments"></i>
-      <span>NEXUS CHAT</span>
+      <span>SparkNET</span>
     </a>
 
-    <nav class="nav-links">
-      <a href="index.php?route=message">
+    <!-- Menu burger pour mobile -->
+    <div class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-links" id="navLinks">
+      <a href="index.php?route=message" class="active">
         <i class="fas fa-comment-dots"></i>
         <span>Chat</span>
       </a>
-      <a href="index.php?route=publication" class="active">
+      <a href="index.php?route=publication">
         <i class="fas fa-newspaper"></i>
         <span>Publications</span>
       </a>
@@ -767,179 +1106,114 @@
       </a>
       <a href="index.php?route=notification">
         <i class="fas fa-bell"></i>
-        <span>Notification</span>
+        <span>Notifications</span>
       </a>
       <a href="index.php?route=deconnexion">
         <i class="fa-solid fa-right-bracket"></i>
-        <span>Se deconnecter</span>
+        <span>Déconnexion</span>
       </a>
-
     </nav>
 
-    <a href="index.php?route=profile" class="user-profile">
-      <?php if(empty($affiches['photo_profile'])):?>
-      <div class="avatar">
-        <?= strtoupper(substr($affiches['nom'], 0, 1))  ?><?=strtoupper(substr($affiches['prenom'],0,1)) ?>
+    <div class="header-controls">
+      <!-- Indicateur de statut -->
+      <div class="status-indicator" id="statusIndicator">
+        <div class="status-dot" id="statusDot"></div>
+        <span class="status-text" id="statusText">En ligne</span>
       </div>
-      <?php else:?>
-      <div class="avatar">
-        <img src="<?=$affiches['photo_profile']?>" alt="" style="border-radius: 50%; height: 100%; width:100%">
-      </div>
-      <?php endif;?>
-      <div class="username"><?= $affiches['nom']?> <?= $affiches['prenom']?></div>
 
-    </a>
+      <!-- Profil utilisateur -->
+      <a href="index.php?route=profile" class="user-profile">
+        <?php if(empty($affiches['photo_profile'])):?>
+        <div class="avatar">
+          <?= strtoupper(substr($affiches['nom'], 0, 1))  ?><?=strtoupper(substr($affiches['prenom'],0,1)) ?>
+        </div>
+        <?php else:?>
+        <div class="avatar">
+          <img src="<?=$affiches['photo_profile']?>" alt="" style="border-radius: 50%; height: 100%; width:100%">
+        </div>
+        <?php endif;?>
+        <span class="username"><?= $affiches['nom']?> <?= $affiches['prenom']?></span>
+      </a>
 
-    <a href="index.php?route=parametre" class="chat-action-btn" title="Paramètres">
-      <i class="fas fa-cog"></i>
-    </a>
-
+      <!-- Paramètres -->
+      <a href="index.php?route=parametre" class="chat-action-btn" title="Paramètres">
+        <i class="fas fa-cog"></i>
+      </a>
+    </div>
   </header>
 
   <!-- Conteneur principal -->
   <div class="main-container">
-    <!-- Sidebar -->
+    <!-- Sidebar avec contacts - VISIBLE PAR DÉFAUT -->
     <div class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="search-bar">
           <i class="fas fa-search"></i>
-          <input type="text" placeholder="Rechercher une conversation...">
-        </div>
-      </div>
-
-      <div class="channels-list">
-        <div class="section-title">Canaux</div>
-        <div class="channel-item active" data-channel="general">
-          <div class="channel-icon">
-            <i class="fas fa-hashtag"></i>
-          </div>
-          <div class="channel-info">
-            <div class="channel-name">Général</div>
-            <div class="last-message">Bienvenue sur Nexus Chat !</div>
-          </div>
-          <div class="unread-count">3</div>
-        </div>
-
-        <div class="channel-item" data-channel="tech">
-          <div class="channel-icon">
-            <i class="fas fa-microchip"></i>
-          </div>
-          <div class="channel-info">
-            <div class="channel-name">Technologie</div>
-            <div class="last-message">Nouvelle mise à jour IA disponible</div>
-          </div>
-        </div>
-
-        <div class="channel-item" data-channel="gaming">
-          <div class="channel-icon">
-            <i class="fas fa-gamepad"></i>
-          </div>
-          <div class="channel-info">
-            <div class="channel-name">Gaming</div>
-            <div class="last-message">Tournament ce weekend</div>
-          </div>
-          <div class="unread-count">12</div>
-        </div>
-
-        <div class="channel-item" data-channel="design">
-          <div class="channel-icon">
-            <i class="fas fa-paint-brush"></i>
-          </div>
-          <div class="channel-info">
-            <div class="channel-name">Design</div>
-            <div class="last-message">Sarah: J'ai partagé les nouvelles maquettes</div>
-          </div>
+          <input type="text" placeholder="Rechercher un contact...">
         </div>
       </div>
 
       <div class="contacts-list">
         <div class="section-title">Contacts</div>
-        <?php foreach($contacts as $select_user):?>
-        <a href="index.php?route=message&id=<?=$select_user['id']; ?>" class="contact-item active" data-contact="alex">
+        <?php if(!empty($contacts)): ?>
+        <?php 
+          // Trier les contacts par ordre alphabétique ou par dernier message
+          $sorted_contacts = $contacts;
+          // Si vous voulez trier par nom
+          usort($sorted_contacts, function($a, $b) {
+              return strcmp($a['nom'] . ' ' . $a['prenom'], $b['nom'] . ' ' . $b['prenom']);
+          });
+          ?>
+        <?php foreach($sorted_contacts as $select_user): ?>
+        <a href="index.php?route=message&id=<?=$select_user['id']; ?>"
+          class="contact-item <?= (isset($_GET['id']) && $_GET['id'] == $select_user['id']) ? 'active' : '' ?>"
+          data-contact="<?= $select_user['id'] ?>">
           <div class="contact-avatar">
-
-            <span>
-              <?php if(empty($select_user['photo_profile'])):?>
-              <div class="avatar">
-                <?= strtoupper(substr($select_user['nom'], 0, 1))  ?><?=strtoupper(substr($select_user['prenom'],0,1)) ?>
-              </div>
-              <?php else:?>
-              <div class="avatar"><img src="<?=$select_user['photo_profile']?>" alt=""
-                  style="border-radius: 50%; height: 100%; width:100%"></div>
-              <?php endif;?>
-            </span>
+            <?php if(empty($select_user['photo_profile'])): ?>
+            <span><?= strtoupper(substr($select_user['nom'], 0, 1)) ?><?= strtoupper(substr($select_user['prenom'], 0, 1)) ?></span>
+            <?php else: ?>
+            <img src="<?= $select_user['photo_profile'] ?>" alt="" style="border-radius: 50%; height: 100%; width:100%">
+            <?php endif; ?>
             <div class="contact-status status-online"></div>
           </div>
           <div class="contact-info">
-            <div class="username"><?= $select_user['nom']?> <?= $select_user['prenom']?></div>
-            <div class="contact-status-text">Développeur IA</div>
+            <div class="contact-name"><?= $select_user['nom'] ?> <?= $select_user['prenom'] ?></div>
+            <div class="contact-status-text">Développeur</div>
           </div>
           <div class="message-time">11:30</div>
         </a>
-        <?php
-            
-            endforeach;?>
-
-
-        <!-- <div class="contact-item" data-contact="sarah">
-                    <div class="contact-avatar">
-                        <span>SC</span>
-                        <div class="contact-status status-online"></div>
-                    </div>
-                    <div class="contact-info">
-                        <div class="contact-name">Sarah Chen</div>
-                        <div class="contact-status-text">Designer UX/UI</div>
-                    </div>
-                    <div class="message-time">10:15</div>
-                </div>
-                
-                <div class="contact-item" data-contact="marcus">
-                    <div class="contact-avatar">
-                        <span>MR</span>
-                        <div class="contact-status status-away"></div>
-                    </div>
-                    <div class="contact-info">
-                        <div class="contact-name">Marcus Rivera</div>
-                        <div class="contact-status-text">Absent</div>
-                    </div>
-                    <div class="message-time">Hier</div>
-                </div>
-                
-                <div class="contact-item" data-contact="lena">
-                    <div class="contact-avatar">
-                        <span>LK</span>
-                        <div class="contact-status status-offline"></div>
-                    </div>
-                    <div class="contact-info">
-                        <div class="contact-name">Lena Kowalski</div>
-                        <div class="contact-status-text">Hors ligne</div>
-                    </div>
-                    <div class="message-time">23/10</div>
-                </div>
-                
-                <div class="contact-item" data-contact="kai">
-                    <div class="contact-avatar">
-                        <span>KT</span>
-                        <div class="contact-status status-online"></div>
-                    </div>
-                    <div class="contact-info">
-                        <div class="contact-name">Kai Tanaka</div>
-                        <div class="contact-status-text">Ingénieur Quantique</div>
-                    </div>
-                    <div class="message-time">22/10</div>
-                </div> -->
+        <?php endforeach; ?>
+        <?php else: ?>
+        <div style="text-align: center; padding: 30px; color: var(--text-dim);">
+          <i class="fas fa-users" style="font-size: 2rem; margin-bottom: 10px; opacity: 0.3;"></i>
+          <p>Aucun contact disponible</p>
+        </div>
+        <?php endif; ?>
       </div>
     </div>
+
+    <!-- Bouton pour afficher/masquer la sidebar sur mobile - ORGANISÉ À 90px DU BAS -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="fas fa-users"></i>
+    </button>
 
     <!-- Zone de chat -->
     <div class="chat-container">
       <div class="chat-header">
         <div class="chat-header-info">
-          <div class="chat-title"># Général</div>
+          <?php if(isset($_GET['id']) && !empty($receiver)): ?>
+          <div class="chat-title"><?= $receiver['nom'] ?> <?= $receiver['prenom'] ?></div>
+          <div class="chat-subtitle">
+            <i class="fas fa-circle" style="color: var(--online); font-size: 0.6rem;"></i>
+            <span>En ligne</span>
+          </div>
+          <?php else: ?>
+          <div class="chat-title">Chat général</div>
           <div class="chat-subtitle">
             <i class="fas fa-user-friends"></i>
-            <span>? membres en ligne</span>
+            <span><?= !empty($contacts) ? count($contacts) : 0 ?> contacts</span>
           </div>
+          <?php endif; ?>
         </div>
 
         <div class="chat-actions">
@@ -955,114 +1229,94 @@
         </div>
       </div>
 
-      <div class="messages-container" id="messagesContainer">
-        <div class="message-date">Aujourd'hui</div>
-
-        <?php if(!isset($_GET['id'])):?>
-
-        <span>
-          <svg style="width: 30vw; height: 30vh; margin: 100px;margin-left: 25vw; " xmlns="http://www.w3.org/2000/svg"
-            fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
-          </svg>
-        </span>
+      <!-- Messages wrapper avec scroll -->
+      <div class="messages-wrapper" id="messagesWrapper">
+        <?php if(!isset($_GET['id'])): ?>
+        <!-- Message quand aucun chat n'est sélectionné -->
+        <div
+          style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-dim); text-align: center; padding: 20px;">
+          <i class="fas fa-comments" style="font-size: 4rem; margin-bottom: 20px; opacity: 0.3;"></i>
+          <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: var(--text);">Bienvenue sur SparkNET</h3>
+          <p style="max-width: 400px;">Sélectionnez un contact dans la liste pour commencer à discuter</p>
+          <button class="welcome-contact-btn" id="welcomeContactBtn">
+            <i class="fas fa-users"></i>
+            Voir les contacts
+          </button>
+        </div>
         <?php else: ?>
-        <?php foreach($select_chats as $selects_chats): ?>
+        <?php if(!empty($select_chats)): ?>
+        <?php 
+            // Trier les messages par date croissante (du plus ancien au plus récent)
+            // pour que l'affichage commence par le haut avec les plus anciens
+            $sorted_messages = $select_chats;
+            usort($sorted_messages, function($a, $b) {
+                return strtotime($a['sms_date'] . ' ' . $a['time']) - strtotime($b['sms_date'] . ' ' . $b['time']);
+            });
+            
+            $current_date = '';
+            foreach($sorted_messages as $selects_chats): 
+              $message_date = $selects_chats['sms_date'];
+            ?>
+        <?php if($message_date != $current_date): ?>
+        <?php $current_date = $message_date; ?>
+        <div class="message-date"><?= $message_date ?></div>
+        <?php endif; ?>
 
-        <!-- <div class="message other-message">
-                    <div class="message-avatar">
-                        <?php if(empty($receiver['photo_profile'])):?>
-                    <div class="avatar"><?= strtoupper(substr($receiver['nom'], 0, 1))  ?><?=strtoupper(substr($receiver['prenom'],0,1)) ?></div>
-                    <?php else:?>
-                    <div class="avatar"><img src="<?=$receiver['photo_profile']?>" alt="" style="border-radius: 50%; height: 100%; width:100%"></div>
-                    <?php endif;?>
-                    </div>
-                    <div class="message-content">
-                        <div class="message-info">
-                            <div class="message-sender"><?=$receiver['nom'] ?></div>
-                            <div class="message-time">09:15</div>
-                        </div>
-                        <div class="message-bubble">
-                             <?= $selects_chats['contents']?>
-                        </div>
-                    </div>
-                </div> -->
-        <div class="message-date"><?=$selects_chats['sms_date']?></div>
-        <div class="message <?=$id==$selects_chats['user_id']?"user-message":"other-message"?>">
-          <?php if($id==$selects_chats['user_id']){?>
+        <div class="message <?= $id == $selects_chats['user_id'] ? 'user-message' : 'other-message' ?>">
+          <?php if($id == $selects_chats['user_id']): ?>
+          <!-- Message de l'utilisateur connecté -->
           <div class="message-avatar">
-            <?php if(empty($select_users['photo_profile'])):?>
-            <div class="avatar">
-              <?= strtoupper(substr($select_users['nom'], 0, 1))  ?><?=strtoupper(substr($select_users['prenom'],0,1)) ?>
-            </div>
-            <?php else:?>
-            <div class="avatar"><img src="<?=$select_users['photo_profile']?>" alt=""
-                style="border-radius: 50%; height: 100%; width:100%"></div>
-            <?php endif;?>
+            <?php if(empty($select_users['photo_profile'])): ?>
+            <span><?= strtoupper(substr($select_users['nom'], 0, 1)) ?><?= strtoupper(substr($select_users['prenom'], 0, 1)) ?></span>
+            <?php else: ?>
+            <img src="<?= $select_users['photo_profile'] ?>" alt=""
+              style="border-radius: 50%; height: 100%; width:100%">
+            <?php endif; ?>
           </div>
           <div class="message-content">
             <div class="message-info">
               <div class="message-sender">Vous</div>
-              <div class="message-time"><?=$selects_chats['time']?></div>
+              <div class="message-time"><?= $selects_chats['time'] ?></div>
               <div class="message-status"><i class="fas fa-check-double"></i></div>
             </div>
             <div class="message-bubble">
-              <?= $selects_chats['contents']?>
+              <?= htmlspecialchars($selects_chats['contents']) ?>
             </div>
           </div>
-
-
-          <?php }
-                  else {?>
-
+          <?php else: ?>
+          <!-- Message d'un autre utilisateur -->
           <div class="message-avatar">
-            <?php if(empty($receiver['photo_profile'])):?>
-            <div class="avatar">
-              <?= strtoupper(substr($receiver['nom'], 0, 1))  ?><?=strtoupper(substr($receiver['prenom'],0,1)) ?></div>
-            <?php else:?>
-            <div class="avatar"><img src="<?=$receiver['photo_profile']?>" alt=""
-                style="border-radius: 50%; height: 100%; width:100%"></div>
-            <?php endif;?>
+            <?php if(empty($receiver['photo_profile'])): ?>
+            <span><?= strtoupper(substr($receiver['nom'], 0, 1)) ?><?= strtoupper(substr($receiver['prenom'], 0, 1)) ?></span>
+            <?php else: ?>
+            <img src="<?= $receiver['photo_profile'] ?>" alt="" style="border-radius: 50%; height: 100%; width:100%">
+            <?php endif; ?>
           </div>
           <div class="message-content">
             <div class="message-info">
-              <div class="message-sender"><?=$receiver['nom'] ?></div>
-              <div class="message-time"><?=$selects_chats['time']?></div>
+              <div class="message-sender"><?= $receiver['nom'] ?></div>
+              <div class="message-time"><?= $selects_chats['time'] ?></div>
             </div>
             <div class="message-bubble">
-              <?= $selects_chats['contents']?>
+              <?= htmlspecialchars($selects_chats['contents']) ?>
             </div>
           </div>
-
-          <?php }
-                    
-                    ?>
+          <?php endif; ?>
         </div>
-
-        <!-- <div class="message user-message">
-                    <div class="message-avatar">
-                    <?php if(empty($select_users['photo_profile'])):?>
-                    <div class="avatar"><?= strtoupper(substr($select_users['nom'], 0, 1))  ?><?=strtoupper(substr($select_users['prenom'],0,1)) ?></div>
-                    <?php else:?>
-                    <div class="avatar"><img src="<?=$select_users['photo_profile']?>" alt="" style="border-radius: 50%; height: 100%; width:100%"></div>
-                    <?php endif;?>
-                    </div>
-                    <div class="message-content">
-                        <div class="message-info">
-                            <div class="message-sender">Vous</div>
-                            <div class="message-time">09:17</div>
-                            <div class="message-status"><i class="fas fa-check-double"></i></div>
-                        </div>
-                        <div class="message-bubble">
-                            <?= $selects_chats['contents']?>
-                        </div>
-                    </div>
-                </div> -->
         <?php endforeach; ?>
-
+        <?php else: ?>
+        <div
+          style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-dim); text-align: center; padding: 20px;">
+          <i class="fas fa-comment-dots" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.3;"></i>
+          <h3 style="font-size: 1.2rem; margin-bottom: 10px;">Aucun message</h3>
+          <p>Commencez la conversation avec <?= $receiver['nom'] ?? 'ce contact' ?></p>
+        </div>
+        <?php endif; ?>
+        <?php endif; ?>
       </div>
 
+      <!-- Message input - FIXE EN BAS -->
+      <?php if(isset($_GET['id'])): ?>
       <div class="message-input-container">
         <form action="" method="post">
           <div class="input-area">
@@ -1078,24 +1332,27 @@
               </div>
             </div>
 
-            <input type="text" name="message" class="message-input" id="messageInput"
-              placeholder="Écrivez votre message ici...">
+            <input type="text" name="message" class="message-input" placeholder="Écrivez votre message ici..."
+              autocomplete="off">
 
-            <button name="envoyer" type="submit" class="send-button" id="sendButton">
+            <button name="envoyer" type="submit" class="send-button">
               <i class="fas fa-paper-plane"></i>
             </button>
           </div>
         </form>
       </div>
-      <?php endif;?>
-
+      <?php endif; ?>
     </div>
   </div>
 
+  <!-- Bouton pour remonter en haut des messages -->
+  <button class="scroll-top-btn" id="scrollTopBtn">
+    <i class="fas fa-arrow-up"></i>
+  </button>
 
   <script>
-  // Création des particules animées
   document.addEventListener('DOMContentLoaded', function() {
+    // Création des particules animées
     const particlesContainer = document.getElementById('particles');
     const particleCount = 20;
 
@@ -1103,7 +1360,7 @@
       const particle = document.createElement('div');
       particle.classList.add('particle');
 
-      const size = Math.random() * 4 + 2;
+      const size = Math.random() * 6 + 2;
       particle.style.width = `${size}px`;
       particle.style.height = `${size}px`;
 
@@ -1111,8 +1368,130 @@
       particle.style.top = `${Math.random() * 100}vh`;
 
       particle.style.animationDelay = `${Math.random() * 15}s`;
+      particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+      particle.style.opacity = `${Math.random() * 0.3 + 0.1}`;
 
       particlesContainer.appendChild(particle);
+    }
+
+    // Menu mobile - toggle navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        navLinks.classList.toggle('show');
+        const icon = this.querySelector('i');
+        if (navLinks.classList.contains('show')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+    }
+
+    // Fermer le menu mobile au clic sur un lien
+    const navItems = document.querySelectorAll('.nav-links a');
+    navItems.forEach(item => {
+      item.addEventListener('click', function() {
+        if (window.innerWidth <= 880) {
+          navLinks.classList.remove('show');
+          const icon = menuToggle.querySelector('i');
+          if (icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
+
+    // Sidebar toggle pour mobile
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    if (sidebarToggle && sidebar) {
+      sidebarToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        sidebar.classList.toggle('active');
+        const icon = this.querySelector('i');
+
+        if (sidebar.classList.contains('active')) {
+          icon.classList.remove('fa-users');
+          icon.classList.add('fa-times');
+
+          // Sur mobile, faire défiler vers le haut pour voir la sidebar
+          if (window.innerWidth <= 768) {
+            setTimeout(() => {
+              window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+              });
+            }, 100);
+          }
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-users');
+        }
+      });
+    }
+
+    // Bouton "Voir les contacts" dans le message d'accueil
+    const welcomeContactBtn = document.getElementById('welcomeContactBtn');
+    if (welcomeContactBtn) {
+      welcomeContactBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+
+        if (sidebar && sidebarToggle) {
+          sidebar.classList.add('active');
+
+          const icon = sidebarToggle.querySelector('i');
+          if (icon) {
+            icon.classList.remove('fa-users');
+            icon.classList.add('fa-times');
+          }
+
+          if (window.innerWidth <= 768) {
+            window.scrollTo({
+              top: 0,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    }
+
+    // Fermer la sidebar en cliquant à l'extérieur sur mobile
+    document.addEventListener('click', function(event) {
+      if (window.innerWidth <= 768 &&
+        sidebar &&
+        !sidebar.contains(event.target) &&
+        !sidebarToggle.contains(event.target) &&
+        sidebar.classList.contains('active')) {
+
+        sidebar.classList.remove('active');
+        const icon = sidebarToggle.querySelector('i');
+        if (icon) {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-users');
+        }
+      }
+    });
+
+    // Empêcher la fermeture quand on clique dans la sidebar
+    if (sidebar) {
+      sidebar.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
     }
 
     // Gestion du statut
@@ -1131,175 +1510,104 @@
         color: 'var(--away)'
       },
       {
-        status: 'busy',
-        text: 'Occupé',
-        color: 'var(--offline)'
-      },
-      {
         status: 'offline',
         text: 'Hors ligne',
-        color: 'var(--text-dim)'
+        color: 'var(--offline)'
       }
     ];
 
     let currentStatusIndex = 0;
 
-    statusIndicator.addEventListener('click', function() {
-      currentStatusIndex = (currentStatusIndex + 1) % statuses.length;
-      const newStatus = statuses[currentStatusIndex];
+    if (statusIndicator) {
+      statusIndicator.addEventListener('click', function() {
+        currentStatusIndex = (currentStatusIndex + 1) % statuses.length;
+        const newStatus = statuses[currentStatusIndex];
 
-      statusDot.style.backgroundColor = newStatus.color;
-      statusDot.style.boxShadow = `0 0 8px ${newStatus.color}`;
-      statusText.textContent = newStatus.text;
+        statusDot.style.backgroundColor = newStatus.color;
+        statusDot.style.boxShadow = `0 0 8px ${newStatus.color}`;
+        statusText.textContent = newStatus.text;
+      });
+    }
 
-      Notification de changement de statut
-      addSystemMessage(`Statut changé en "${newStatus.text}"`);
-    });
+    // Scroll automatique vers le bas des messages
+    const messagesWrapper = document.getElementById('messagesWrapper');
+    if (messagesWrapper) {
+      // Scroll vers le bas pour voir les derniers messages
+      messagesWrapper.scrollTop = messagesWrapper.scrollHeight;
+    }
 
-    // // Gestion de l'envoi de messages
-    // const messageInput = document.getElementById('messageInput');
-    // const sendButton = document.getElementById('sendButton');
-    // const messagesContainer = document.getElementById('messagesContainer');
+    // Gestion du bouton "remonter en haut"
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
 
-    // function addMessage(content, isUser = true, sender = 'Vous') {
-    //     const messageDiv = document.createElement('div');
-    //     messageDiv.className = isUser ? 'message user-message' : 'message other-message';
+    if (messagesWrapper && scrollTopBtn) {
+      messagesWrapper.addEventListener('scroll', function() {
+        if (this.scrollTop > 300) {
+          scrollTopBtn.classList.add('show');
+        } else {
+          scrollTopBtn.classList.remove('show');
+        }
+      });
 
-    //     const avatarLetter = sender === 'Vous' ? 'JD' : sender.substring(0, 2);
+      scrollTopBtn.addEventListener('click', function() {
+        messagesWrapper.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
 
-    //     messageDiv.innerHTML = `
-    //         <div class="message-avatar">${avatarLetter}</div>
-    //         <div class="message-content">
-    //             <div class="message-info">
-    //                 <div class="message-sender">${sender}</div>
-    //                 <div class="message-time">${getCurrentTime()}</div>
-    //                 ${isUser ? '<div class="message-status"><i class="fas fa-check"></i></div>' : ''}
-    //             </div>
-    //             <div class="message-bubble">${content}</div>
-    //         </div>
-    //     `;
-
-    //     messagesContainer.appendChild(messageDiv);
-    //     scrollToBottom();
-
-    //     // Simuler une réponse automatique pour les messages utilisateur
-    //     if (isUser) {
-    //         setTimeout(() => {
-    //             const responses = [
-    //                 "Intéressant ! Pourriez-vous en dire plus ?",
-    //                 "Je suis d'accord avec vous.",
-    //                 "Merci pour cette information !",
-    //                 "Je vais vérifier cela de mon côté.",
-    //                 "C'est une excellente idée !"
-    //             ];
-
-    //             const randomResponse = responses[Math.floor(Math.random() * responses.length)];
-    //             const randomSender = ['Alex Johnson', 'Sarah Chen', 'Kai Tanaka'][Math.floor(Math.random() * 3)];
-
-    //             addMessage(randomResponse, false, randomSender);
-    //         }, 1000 + Math.random() * 2000);
-    //     }
-    // }
-
-    // function addSystemMessage(content) {
-    //     const systemDiv = document.createElement('div');
-    //     systemDiv.className = 'message-date';
-    //     systemDiv.textContent = content;
-    //     messagesContainer.appendChild(systemDiv);
-    //     scrollToBottom();
-    // }
-
-    // function getCurrentTime() {
-    //     const now = new Date();
-    //     return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-    // }
-
-    // function scrollToBottom() {
-    //     messagesContainer.scrollTop = messagesContainer.scrollHeight;
-    // }
-
-    // sendButton.addEventListener('click', sendMessage);
-    // messageInput.addEventListener('keypress', function(e) {
-    //     if (e.key === 'Enter' && !e.shiftKey) {
-    //         e.preventDefault();
-    //         sendMessage();
-    //     }
-    // });
-
-    // function sendMessage() {
-    //     const content = messageInput.value.trim();
-    //     if (content) {
-    //         addMessage(content, true, 'Vous');
-    //         messageInput.value = '';
-
-    // Mettre à jour le dernier message dans la sidebar
-    //         const activeChannel = document.querySelector('.channel-item.active');
-    //         if (activeChannel) {
-    //             const lastMessage = activeChannel.querySelector('.last-message');
-    //             if (lastMessage) {
-    //                 lastMessage.textContent = content.length > 30 ? content.substring(0, 30) + '...' : content;
-    //             }
-    //         }
-    //     }
-    // }
-
-    // Gestion des canaux/contacts
-    const channelItems = document.querySelectorAll('.channel-item, .contact-item');
-    channelItems.forEach(item => {
-      item.addEventListener('click', function() {
-        // Retirer la classe active de tous les éléments
-        channelItems.forEach(el => el.classList.remove('active'));
-
-        // Ajouter la classe active à l'élément cliqué
+    // Sélection automatique du contact actif
+    const contactItems = document.querySelectorAll('.contact-item');
+    contactItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        contactItems.forEach(el => el.classList.remove('active'));
         this.classList.add('active');
 
-        // Mettre à jour l'en-tête du chat
-        const chatTitle = document.querySelector('.chat-title');
-        const chatSubtitle = document.querySelector('.chat-subtitle span');
-
-        if (this.classList.contains('channel-item')) {
-          const channelName = this.querySelector('.channel-name').textContent;
-          chatTitle.textContent = `# ${channelName}`;
-          chatSubtitle.textContent = '12 membres en ligne';
-        } else {
-          const contactName = this.querySelector('.contact-name').textContent;
-          chatTitle.textContent = contactName;
-          chatSubtitle.textContent = 'Contact privé';
-        }
-
-        // Réinitialiser le compteur de messages non lus
-        const unreadCount = this.querySelector('.unread-count');
-        if (unreadCount) {
-          unreadCount.remove();
-        }
-
         // Sur mobile, fermer la sidebar après sélection
-        if (window.innerWidth <= 768) {
+        if (window.innerWidth <= 768 && sidebar) {
           sidebar.classList.remove('active');
+          const icon = sidebarToggle.querySelector('i');
+          if (icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-users');
+          }
         }
       });
     });
 
-    // Gestion du menu mobile
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const sidebar = document.getElementById('sidebar');
+    // Ajustement au redimensionnement
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 880 && navLinks && navLinks.classList.contains('show')) {
+        navLinks.classList.remove('show');
+        const icon = menuToggle.querySelector('i');
+        if (icon) {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      }
 
-    mobileMenuBtn.addEventListener('click', function() {
-      sidebar.classList.toggle('active');
-    });
-
-    // Fermer la sidebar en cliquant à l'extérieur sur mobile
-    document.addEventListener('click', function(event) {
-      if (window.innerWidth <= 768 &&
-        !sidebar.contains(event.target) &&
-        !mobileMenuBtn.contains(event.target) &&
-        sidebar.classList.contains('active')) {
+      if (window.innerWidth > 768 && sidebar && sidebar.classList.contains('active')) {
         sidebar.classList.remove('active');
+        const icon = sidebarToggle.querySelector('i');
+        if (icon) {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-users');
+        }
       }
     });
 
-    // Initialisation
-    scrollToBottom();
+    // Gestion de l'envoi de message (prévention du double envoi)
+    const sendButton = document.querySelector('.send-button');
+    if (sendButton) {
+      sendButton.addEventListener('click', function() {
+        const form = this.closest('form');
+        if (form) {
+          setTimeout(() => {
+            this.disabled = false;
+          }, 1000);
+        }
+      });
+    }
   });
   </script>
 </body>

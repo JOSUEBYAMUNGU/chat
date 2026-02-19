@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil | Nexus Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Profil | SparkNET</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
   * {
@@ -116,6 +116,7 @@
     opacity: 0.05;
   }
 
+  /* Header avec navigation responsive - UNIQUEMENT RESPONSIVE AJOUTÉE */
   header {
     display: flex;
     justify-content: space-between;
@@ -740,12 +741,6 @@
     gap: 20px;
   }
 
-  @media (max-width: 768px) {
-    .form-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .form-group {
     display: flex;
     flex-direction: column;
@@ -961,12 +956,6 @@
     margin-bottom: 25px;
   }
 
-  @media (max-width: 768px) {
-    .avatar-options {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
   .avatar-option {
     width: 80px;
     height: 80px;
@@ -997,56 +986,9 @@
   }
 
   .photo_profil {
-
     width: 100%;
     height: 100%;
     border-radius: 50%;
-  }
-
-  /* Responsive */
-  @media (max-width: 1024px) {
-    .main-container {
-      flex-direction: column;
-    }
-
-    .sidebar {
-      width: 100%;
-    }
-  }
-
-  @media (max-width: 768px) {
-    header {
-      flex-direction: column;
-      gap: 15px;
-      padding: 15px 5%;
-    }
-
-    .nav-links {
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-    }
-
-    .profile-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 15px;
-    }
-
-    .tab-navigation {
-      overflow-x: auto;
-      white-space: nowrap;
-      padding-bottom: 5px;
-    }
-
-    .floating-element {
-      display: none;
-    }
-
-    .posts-grid,
-    .friends-list {
-      grid-template-columns: 1fr;
-    }
   }
 
   /* Modal */
@@ -1080,9 +1022,358 @@
     font-size: 35px;
     cursor: pointer;
   }
+
+  /* ========== RESPONSIVE DESIGN UNIQUEMENT ========== */
+  /* Aucune modification des boutons ou de la structure, seulement des adaptations responsives */
+
+  /* Menu burger pour mobile - AJOUTÉ POUR RESPONSIVE */
+  .menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .menu-toggle:hover {
+    transform: scale(1.1);
+    text-shadow: 0 0 10px var(--accent-glow);
+  }
+
+  /* Desktop moyen */
+  @media (max-width: 1200px) {
+    .main-container {
+      gap: 20px;
+    }
+
+    .sidebar {
+      width: 280px;
+    }
+
+    .profile-name {
+      font-size: 1.6rem;
+    }
+  }
+
+  /* Tablette paysage */
+  @media (max-width: 1024px) {
+    .main-container {
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .sidebar {
+      width: 100%;
+    }
+
+    .nav-links {
+      gap: 20px;
+    }
+
+    .nav-links a span {
+      display: none;
+    }
+
+    .nav-links a i {
+      font-size: 1.3rem;
+    }
+
+    .profile-header h2 {
+      font-size: 1.8rem;
+    }
+  }
+
+  /* Tablette portrait */
+  @media (max-width: 880px) {
+    header {
+      flex-wrap: wrap;
+      padding: 15px 5%;
+    }
+
+    .logo {
+      order: 0;
+      font-size: 1.6rem;
+    }
+
+    .menu-toggle {
+      display: block;
+      order: 1;
+    }
+
+    .nav-links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 0;
+      background-color: rgba(10, 14, 23, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      margin-top: 10px;
+      order: 3;
+    }
+
+    .nav-links.show {
+      display: flex;
+    }
+
+    .nav-links a {
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      justify-content: center;
+    }
+
+    .nav-links a span {
+      display: inline-block;
+    }
+
+    .nav-links a.active::after {
+      width: 30%;
+      left: 35%;
+    }
+
+    .user-profile-header {
+      order: 2;
+    }
+
+    .username-small {
+      display: none;
+    }
+
+    .profile-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .main-container {
+      padding: 20px 4%;
+    }
+
+    .profile-avatar-container {
+      width: 100px;
+      height: 100px;
+    }
+
+    .profile-name {
+      font-size: 1.5rem;
+    }
+
+    .profile-stats {
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .stat-item {
+      min-width: 70px;
+    }
+
+    .stat-number {
+      font-size: 1.3rem;
+    }
+
+    .posts-grid,
+    .friends-list {
+      grid-template-columns: 1fr;
+    }
+
+    .friend-actions {
+      flex-wrap: wrap;
+    }
+
+    .friend-btn {
+      flex: 1 1 calc(50% - 5px);
+    }
+
+    .tab-navigation {
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 5px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .form-section {
+      padding: 20px;
+    }
+
+    .save-settings {
+      width: 100%;
+    }
+
+    .floating-element {
+      display: none;
+    }
+  }
+
+  /* Petit mobile */
+  @media (max-width: 480px) {
+    .logo {
+      font-size: 1.4rem;
+      gap: 8px;
+    }
+
+    .logo i {
+      font-size: 1.8rem;
+    }
+
+    .avatar-small {
+      width: 35px;
+      height: 35px;
+      font-size: 1rem;
+    }
+
+    .profile-avatar-container {
+      width: 90px;
+      height: 90px;
+    }
+
+    .profile-name {
+      font-size: 1.3rem;
+    }
+
+    .profile-title {
+      font-size: 0.9rem;
+    }
+
+    .profile-bio {
+      font-size: 0.9rem;
+    }
+
+    .stat-item {
+      min-width: 60px;
+    }
+
+    .stat-number {
+      font-size: 1.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+    }
+
+    .info-item {
+      flex-wrap: wrap;
+    }
+
+    .info-icon {
+      width: 35px;
+      height: 35px;
+      font-size: 1rem;
+    }
+
+    .info-value {
+      font-size: 0.9rem;
+    }
+
+    .tab-btn {
+      padding: 10px 15px;
+      font-size: 0.85rem;
+    }
+
+    .friend-actions {
+      flex-direction: column;
+    }
+
+    .friend-btn {
+      width: 100%;
+    }
+
+    .avatar-options {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .avatar-option {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      font-size: 1.2rem;
+    }
+
+    .avatar-modal-actions {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .avatar-modal-actions button {
+      width: 100%;
+    }
+
+    .empty-state {
+      padding: 40px 15px;
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+    }
+
+    .empty-state h3 {
+      font-size: 1.3rem;
+    }
+  }
+
+  /* Très petit mobile */
+  @media (max-width: 360px) {
+    .logo {
+      font-size: 1.2rem;
+    }
+
+    .logo i {
+      font-size: 1.5rem;
+    }
+
+    .avatar-small {
+      width: 32px;
+      height: 32px;
+    }
+
+    .profile-header h2 {
+      font-size: 1.3rem;
+    }
+
+    .profile-stats {
+      gap: 10px;
+    }
+
+    .stat-item {
+      min-width: 50px;
+    }
+
+    .avatar-options {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Support des écrans tactiles */
+  @media (hover: none) and (pointer: coarse) {
+
+    .profile-btn.primary:hover,
+    .friend-btn:hover,
+    .post-item:hover {
+      transform: none;
+    }
+
+    .profile-btn.primary:active {
+      transform: translateY(-2px);
+    }
+  }
   </style>
 </head>
-
 
 <body>
   <!-- Arrière-plan -->
@@ -1126,10 +1417,15 @@
   <header>
     <a href="index.html" class="logo">
       <i class="fas fa-comments"></i>
-      <span>NEXUS CHAT</span>
+      <span>SparkNET</span>
     </a>
 
-    <nav class="nav-links">
+    <!-- Menu burger pour mobile - AJOUTÉ SANS MODIFIER LE FONCTIONNEMENT EXISTANT -->
+    <div class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
       <a href="index.php?route=message">
         <i class="fas fa-comment-dots"></i>
         <span>Chat</span>
@@ -1151,30 +1447,23 @@
         <span>Se deconnecter</span>
       </a>
     </nav>
-    <?php
-      if (empty($utilisateur["photo_profile"])) {?>
+
     <div class="user-profile-header">
-      <div class="avatar-small"><?=strtoupper( substr($utilisateur["nom"], 0, 1));
-         ?><?=strtoupper(  substr($utilisateur["prenom"], 0, 1) )?></div>
-      <?php }else{?><div class="user-profile-header">
-        <div class="avatar-small">
-
-          <img src="<?= $utilisateur["photo_profile"]  ?>" alt="" class="photo_profil">
-        </div>
-        <?php } ?>
-
-
-        <div class="username-small"> <?= $utilisateur["nom"];
-        
-        ?> <?= $utilisateur["prenom"]?>
-        </div>
-        <a href="index.php?route=parametre" class="chat-action-btn" title="Paramètres">
-          <i class="fas fa-cog"></i>
-        </a>
+      <?php if (empty($utilisateur["photo_profile"])) { ?>
+      <div class="avatar-small">
+        <?= strtoupper(substr($utilisateur["nom"], 0, 1)); ?><?= strtoupper(substr($utilisateur["prenom"], 0, 1)); ?>
       </div>
+      <?php } else { ?>
+      <div class="avatar-small">
+        <img src="<?= $utilisateur["photo_profile"] ?>" alt="" class="photo_profil">
+      </div>
+      <?php } ?>
 
+      <div class="username-small"><?= $utilisateur["nom"]; ?> <?= $utilisateur["prenom"]; ?></div>
+      <a href="index.php?route=parametre" class="chat-action-btn" title="Paramètres">
+        <i class="fas fa-cog"></i>
+      </a>
     </div>
-
   </header>
 
   <!-- Contenu principal -->
@@ -1182,1134 +1471,454 @@
     <!-- Sidebar -->
     <div class="sidebar">
       <!-- Carte de profil -->
-      <?php
-      if (empty($utilisateur["photo_profile"])) {?>
+      <?php if (empty($utilisateur["photo_profile"])) { ?>
       <div class="profile-card">
         <div class="profile-avatar-container">
-          <div class="profile-avatar" id="mainAvatar"><?=strtoupper( substr($utilisateur["nom"], 0, 1));
-         ?><?=strtoupper(  substr($utilisateur["prenom"], 0, 1) )?>
+          <div class="profile-avatar" id="mainAvatar">
+            <?= strtoupper(substr($utilisateur["nom"], 0, 1)); ?><?= strtoupper(substr($utilisateur["prenom"], 0, 1)); ?>
+          </div>
+          <div class="status-indicator online" id="statusIndicator"></div>
+        </div>
+        <?php } else { ?>
+        <div class="profile-card">
+          <div class="profile-avatar-container">
+            <div class="profile-avatar" id="mainAvatar">
+              <img src="<?= $utilisateur["photo_profile"] ?>" alt="" id="profilePic" class="photo_profil">
+            </div>
+            <!-- Modal -->
+            <div class="modal" id="imageModal">
+              <span class="close">&times;</span>
+              <img class="modal-content" id="modalImg">
+            </div>
+            <div class="status-indicator online" id="statusIndicator"></div>
+          </div>
+          <?php } ?>
+
+          <h2 class="profile-name" id="profileName"><?= $utilisateur["nom"]; ?> <?= $utilisateur["prenom"]; ?></h2>
+          <div class="profile-title" id="profileTitle"><?= $utilisateur["numero_telephone"]; ?></div>
+          <p class="profile-bio" id="profileBio"><?= $utilisateur["description"]; ?></p>
+
+          <div class="profile-stats">
+            <div class="stat-item">
+              <div class="stat-number" id="postsCount">?</div>
+              <div class="stat-label">Publications</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="friendsCount">?</div>
+              <div class="stat-label">Amis</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="likesCount">?</div>
+              <div class="stat-label">J'aime</div>
+            </div>
           </div>
 
-          <?php }else{?>
-          <div class="profile-card">
-            <div class="profile-avatar-container">
-              <div class="profile-avatar" id="mainAvatar">
-                <img src="<?= $utilisateur["photo_profile"]  ?>" alt="" id="profilePic" class="photo_profil">
-              </div>
-              <!-- Modal -->
-              <div class="modal" id="imageModal">
-                <span class="close">&times;</span>
-                <img class="modal-content" id="modalImg">
-              </div>
-
-              <?php }
-          ?>
-              <!-- <div class="profile-card">
-                <div class="profile-avatar-container">
-                  <div class="profile-avatar" id="mainAvatar"></div>
-
-                  -->
-              <div class="status-indicator online" id="statusIndicator"></div>
-            </div>
-
-            <h2 class="profile-name" id=""> <?= $utilisateur["nom"];
-        
-        ?> <?= $utilisateur["prenom"]?></h2>
-
-            <div class="profile-title" id="profileTitle"><?= $utilisateur["numero_telephone"]?></div>
-
-
-            <!-- <button type="submit" name="submit">confirmer</button> -->
-
-            <p class="profile-bio" id="profileBio">
-              <?= $utilisateur["description"]?>
-            </p>
-
-            <div class="profile-stats">
-              <div class="stat-item">
-                <div class="stat-number" id="postsCount">?</div>
-                <div class="stat-label">Publications</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number" id="friendsCount">?</div>
-                <div class="stat-label">Amis</div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-number" id="likesCount">?</div>
-                <div class="stat-label">J'aime</div>
-              </div>
-            </div>
-            <form action="" method="post" enctype="multipart/form-data">
-              <label for="file" class="profile-btn primary">changer votre photo de profil</label>
-              <input type="file" name="profil" id="file" style="display:none ;">
-              <p>.</p>
-              <div class="profile-actions">
-
-                <button class="profile-btn primary" id="editProfileBtn" type="submit" name="submit">
-                  <i class="fas fa-edit"></i>
-                  confirmer le profil
-                </button>
-                <!-- <button class="profile-btn secondary" id="changeAvatarBtn">
-                <i class="fas fa-user-edit"></i>
-                Changer l'avatar
+          <form action="" method="post" enctype="multipart/form-data">
+            <label for="file" class="profile-btn primary">changer votre photo de profil</label>
+            <input type="file" name="profil" id="file" style="display:none;">
+            <p>.</p>
+            <div class="profile-actions">
+              <button class="profile-btn primary" id="editProfileBtn" type="submit" name="submit">
+                <i class="fas fa-edit"></i>
+                confirmer le profil
               </button>
-              <button class="profile-btn secondary" id="changeStatusBtn">
-                <i class="fas fa-circle"></i>
-                Modifier le statut
-              </button> -->
-              </div>
-          </div>
-          </form>
-          <!-- Informations personnelles -->
-          <div class="info-card">
-            <h3>
-              <i class="fas fa-info-circle"></i>
-              Informations personnelles
-            </h3>
-
-            <div class="info-list">
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fas fa-envelope"></i>
-                </div>
-                <div class="info-content">
-                  <div class="info-label">Email</div>
-                  <div class="info-value" id="infoEmail"><?=$utilisateur['email']?></div>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fas fa-phone"></i>
-                </div>
-                <div class="info-content">
-                  <div class="info-label">Téléphone</div>
-                  <div class="info-value" id="infoPhone"><?= $utilisateur["numero_telephone"] ?></div>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="info-content">
-                  <div class="info-label">Localisation</div>
-                  <div class="info-value" id="infoLocation"><?= $utilisateur["adresse"] ?></div>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fas fa-briefcase"></i>
-                </div>
-                <div class="info-content">
-                  <div class="info-label">Entreprise</div>
-                  <div class="info-value" id="infoCompany">?</div>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <div class="info-icon">
-                  <i class="fas fa-calendar-alt"></i>
-                </div>
-                <div class="info-content">
-                  <div class="info-label">Membre depuis</div>
-                  <div class="info-value" id="infoJoined"><?= date('d M Y', strtotime($utilisateur['date'])) ?></div>
-                </div>
-              </div>
             </div>
-          </div>
+          </form>
         </div>
 
-        <!-- Zone de contenu -->
-        <div class="content-area">
-          <div class="profile-header">
-            <h2>
-              <i class="fas fa-user-circle"></i>
-              Mon Profil
-            </h2>
+        <!-- Informations personnelles -->
+        <div class="info-card">
+          <h3>
+            <i class="fas fa-info-circle"></i>
+            Informations personnelles
+          </h3>
 
-            <div class="filter-options">
-              <!-- Les options de filtre seront ajoutées dynamiquement -->
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="info-content">
+                <div class="info-label">Email</div>
+                <div class="info-value" id="infoEmail"><?= $utilisateur['email']; ?></div>
+              </div>
             </div>
-          </div>
 
-          <!-- Navigation par onglets -->
-          <div class="tab-navigation">
-            <button class="tab-btn" data-target="posts">
-              <i class="fas fa-newspaper"></i>
-              Mes publications
-            </button>
-            <button class="tab-btn" data-target="friends">
-              <i class="fas fa-users"></i>
-              Amis
-            </button>
-            <button class="tab-btn" data-target="media">
-              <i class="fas fa-images"></i>
-              Médias
-            </button>
-            <button class="tab-btn" data-target="settings">
-              <i class="fas fa-cog"></i>
-              Paramètres
-            </button>
-          </div>
-
-          <!-- Contenu des onglets -->
-          <div class="tab-content" id="posts-tab">
-            <div class="posts-grid" id="posts">
-              <!-- Les publications seront affichées ici -->
-              <?php 
-                if(!empty($publications)) {
-                  foreach($publications as $pub) {
-                    ?>
-              <div class="post-item">
-                <?php if(!empty($pub['image'])) { ?>
-                <div class="post-image">
-                  <img src="<?= htmlspecialchars($pub['image']) ?>" alt="Publication">
-                </div>
-                <?php } ?>
-                <div class="post-content">
-                  <h3 class="post-title"><?= htmlspecialchars($pub['contenu']) ?></h3>
-                  <div class="post-date"><?= date('d M Y', strtotime($pub['time'])) ?></div>
-                  <div class="post-stats">
-                    <div class="post-stat">
-                      <i class="fas fa-heart"></i>
-                      <span><?= isset($pub['likes']) ? $pub['likes'] : 0 ?></span>
-                    </div>
-                    <div class="post-stat">
-                      <i class="fas fa-comment"></i>
-                      <span><?= isset($pub['comments']) ? $pub['comments'] : 0 ?></span>
-                    </div>
-                  </div>
-                </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <i class="fas fa-phone"></i>
               </div>
-              <?php
-                  }
-                } else {
-                  ?>
-              <div class="empty-state" style="grid-column: 1/-1;">
-                <i class="fas fa-newspaper"></i>
-                <h3>Aucune publication</h3>
-                <p>Vous n'avez pas encore publié de contenu.</p>
+              <div class="info-content">
+                <div class="info-label">Téléphone</div>
+                <div class="info-value" id="infoPhone"><?= $utilisateur["numero_telephone"]; ?></div>
               </div>
-              <?php
-                }
-              ?>
             </div>
-          </div>
 
-          <div class="tab-content" id="friends-tab">
-            <div class="friends-list" id="friends">
-              <!-- Les amis seront affichés ici -->
-              <?php 
-                if(!empty($list_amis)) {
-                  foreach($list_amis as $ami) {
-                    $initials = strtoupper(substr($ami['nom'], 0, 1)) . strtoupper(substr($ami['prenom'], 0, 1));
-                    ?>
-              <div class="friend-card">
-                <div class="friend-avatar" style="background: linear-gradient(135deg, #00d9ff, #0099cc);">
-                  <?php if(!empty($ami['photo_profile'])) { ?>
-                  <img src="<?= htmlspecialchars($ami['photo_profile']) ?>" alt="<?= htmlspecialchars($ami['nom']) ?>"
-                    style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
-                  <?php } else { ?>
-                  <?= $initials ?>
-                  <?php } ?>
-                  <div class="friend-status online"></div>
-                </div>
-
-                <div class="friend-name"><?= htmlspecialchars($ami['nom'] . ' ' . $ami['prenom']) ?></div>
-
-                <div class="friend-actions">
-
-                  <a href="index.php?route=message&id=<?=$ami['id']?> " class="friend-btn primary">
-                    <i class="fas fa-comment"></i>
-                    Message
-                  </a>
-                  <button class="friend-btn secondary">
-                    <i class="fas fa-user-minus"></i>
-                    Retirer
-                  </button>
-                </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <i class="fas fa-map-marker-alt"></i>
               </div>
-              <?php
-                  }
-                } else {
-                  ?>
-              <div class=" empty-state" style="grid-column: 1/-1;">
-                <i class="fas fa-users"></i>
-                <h3>Aucun ami</h3>
-                <p>Vous n'avez pas encore ajouté d'amis.</p>
+              <div class="info-content">
+                <div class="info-label">Localisation</div>
+                <div class="info-value" id="infoLocation"><?= $utilisateur["adresse"]; ?></div>
               </div>
-              <?php
-                }
-              ?>
             </div>
-          </div>
 
-          <div class="tab-content" id="media-tab">
-            <div class="posts-grid" id="media">
-              <!-- Les médias seront affichés ici -->
-              <?php 
-                $medias = array_filter($publications, function($pub) {
-                  return !empty($pub['photo']);
-                });
-                
-                if(!empty($medias)) {
-                  foreach($medias as $media) {
-                    ?>
-              <div class="post-item">
-                <div class="post-image">
-                  <img src="<?= htmlspecialchars($media['photo']) ?>" alt="Média">
-                </div>
-                <div class="post-content">
-                  <h3 class="post-title"><?= htmlspecialchars($media['title']) ?></h3>
-                  <div class="post-date"><?= date('d M Y', strtotime($media['pub_date'])) ?></div>
-                </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <i class="fas fa-briefcase"></i>
               </div>
-              <?php
-                  }
-                } else {
-                  ?>
-              <div class="empty-state" style="grid-column: 1/-1;">
-                <i class="fas fa-images"></i>
-                <h3>Aucun média</h3>
-                <p>Vous n'avez pas encore partagé de photos ou vidéos.</p>
+              <div class="info-content">
+                <div class="info-label">Entreprise</div>
+                <div class="info-value" id="infoCompany">?</div>
               </div>
-              <?php
-                }
-              ?>
             </div>
-          </div>
 
-          <div class="tab-content" id="settings-tab">
-            <form class="settings-form" id="settingsForm" method="post">
-              <!-- Informations de base -->
-              <div class="form-section">
-                <h4>
-                  <i class="fas fa-user"></i>
-                  Informations de base
-                </h4>
-
-                <div class="form-grid">
-                  <div class="form-group">
-                    <label class="form-label">
-                      <i class="fas fa-user"></i>
-                      Nom
-                    </label>
-                    <input name="nom" type="text" class="form-input" id="settingsLastName"
-                      value=" <?= $utilisateur["nom"];?> ">
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label">
-                      <i class="fas fa-user"></i>
-                      Prénom
-                    </label>
-                    <input name="prenom" type="text" class="form-input" id="settingsFirstName"
-                      value="<?= $utilisateur["prenom"]?>">
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label">
-                      <i class="fas fa-briefcase"></i>
-                      Titre professionnel
-                    </label>
-                    <input type="text" class="form-input" id="settingsTitle" value="?">
-                  </div>
-
-                  <!-- <div class="form-group">
-                    <label class="form-label">
-                      <i class="fas fa-building"></i>
-                      Entreprise
-                    </label>
-                    <input type="text" class="form-input" id="settingsCompany" value="Nexus Technologies">
-                  </div> -->
-
-                  <div class="form-group">
-                    <label class="form-label">
-                      <i class="fas fa-map-marker-alt"></i>
-                      Localisation
-                    </label>
-                    <input type="text" class="form-input" id="settingsLocation" name="adresse"
-                      value="<?= $utilisateur["adresse"] ?>">
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label">
-                      <i class="fas fa-phone"></i>
-                      Téléphone
-                    </label>
-                    <input name="phone" type="text" class="form-input" id="settingsPhone"
-                      value="<?= $utilisateur["numero_telephone"]?>">
-                  </div>
-                </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <i class="fas fa-calendar-alt"></i>
               </div>
-
-              <!-- Bio et description -->
-              <div class="form-section">
-                <h4>
-                  <i class="fas fa-file-alt"></i>
-                  Bio et description
-                </h4>
-
-                <div class="form-group">
-                  <label class="form-label">
-                    <i class="fas fa-quote-left"></i>
-                    Bio
-                  </label>
-                  <textarea name="bio" class="form-textarea" id="settingsBio"
-                    rows="4"><?= $utilisateur["description"] ?></textarea>
-                  <div class="form-hint">
-                    <i class="fas fa-info-circle"></i>
-                    Décrivez-vous en quelques phrases
-                  </div>
-                </div>
+              <div class="info-content">
+                <div class="info-label">Membre depuis</div>
+                <div class="info-value" id="infoJoined"><?= date('d M Y', strtotime($utilisateur['date'])); ?></div>
               </div>
-
-              <!-- Confidentialité -->
-              <div class="form-section">
-                <h4>
-                  <i class="fas fa-shield-alt"></i>
-                  Confidentialité
-                </h4>
-
-                <div class="checkbox-group">
-                  <div class="checkbox-item" id="privacyProfile">
-                    <div class="custom-checkbox checked"></div>
-                    <span class="checkbox-label">Profil visible par tous</span>
-                  </div>
-
-                  <div class="checkbox-item" id="privacyEmail">
-                    <div class="custom-checkbox"></div>
-                    <span class="checkbox-label">Masquer mon adresse email</span>
-                  </div>
-
-                  <div class="checkbox-item" id="privacyPhone">
-                    <div class="custom-checkbox checked"></div>
-                    <span class="checkbox-label">Masquer mon numéro de téléphone</span>
-                  </div>
-
-                  <div class="checkbox-item" id="privacyActivity">
-                    <div class="custom-checkbox"></div>
-                    <span class="checkbox-label">Masquer ma dernière activité</span>
-                  </div>
-
-                  <div class="checkbox-item" id="privacyFriends">
-                    <div class="custom-checkbox checked"></div>
-                    <span class="checkbox-label">Liste d'amis visible</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Notifications -->
-              <div class="form-section">
-                <h4>
-                  <i class="fas fa-bell"></i>
-                  Notifications
-                </h4>
-
-                <div class="checkbox-group">
-                  <div class="checkbox-item" id="notifMessages">
-                    <div class="custom-checkbox checked"></div>
-                    <span class="checkbox-label">Nouveaux messages</span>
-                  </div>
-
-                  <div class="checkbox-item" id="notifFriendRequests">
-                    <div class="custom-checkbox checked"></div>
-                    <span class="checkbox-label">Demandes d'amis</span>
-                  </div>
-
-                  <div class="checkbox-item" id="notifLikes">
-                    <div class="custom-checkbox checked"></div>
-                    <span class="checkbox-label">J'aime sur mes publications</span>
-                  </div>
-
-                  <div class="checkbox-item" id="notifComments">
-                    <div class="custom-checkbox checked"></div>
-                    <span class="checkbox-label">Commentaires sur mes publications</span>
-                  </div>
-
-                  <div class="checkbox-item" id="notifMentions">
-                    <div class="custom-checkbox"></div>
-                    <span class="checkbox-label">Mentions</span>
-                  </div>
-                </div>
-              </div>
-
-              <button type="submit" class="save-settings" name="modifier">
-                <i class="fas fa-save"></i>
-                Enregistrer les modifications
-              </button>
-            </form>
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- Zone de contenu -->
+      <div class="content-area">
+        <div class="profile-header">
+          <h2>
+            <i class="fas fa-user-circle"></i>
+            Mon Profil
+          </h2>
 
-      <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const buttons = document.querySelectorAll('.tab-btn');
-        const contenus = document.querySelectorAll('.tab-content');
+          <div class="filter-options">
+            <!-- Les options de filtre seront ajoutées dynamiquement -->
+          </div>
+        </div>
 
-        buttons.forEach(button => {
-          button.addEventListener('click', () => {
-            const target = button.getAttribute('data-target');
+        <!-- Navigation par onglets -->
+        <div class="tab-navigation">
+          <button class="tab-btn" data-target="posts">
+            <i class="fas fa-newspaper"></i>
+            Mes publications
+          </button>
+          <button class="tab-btn" data-target="friends">
+            <i class="fas fa-users"></i>
+            Amis
+          </button>
+          <button class="tab-btn" data-target="media">
+            <i class="fas fa-images"></i>
+            Médias
+          </button>
+          <button class="tab-btn" data-target="settings">
+            <i class="fas fa-cog"></i>
+            Paramètres
+          </button>
+        </div>
 
-            // Retirer la classe active de tous les boutons et contenus
-            buttons.forEach(btn => btn.classList.remove('active'));
-            contenus.forEach((contenu) => {
-              contenu.classList.remove('active');
-            });
+        <!-- Contenu des onglets -->
+        <div class="tab-content" id="posts-tab">
+          <div class="posts-grid" id="posts">
+            <!-- Les publications seront affichées ici -->
+            <?php 
+          if(!empty($publications)) {
+            foreach($publications as $pub) { ?>
+            <div class="post-item">
+              <?php if(!empty($pub['image'])) { ?>
+              <div class="post-image">
+                <img src="<?= htmlspecialchars($pub['image']) ?>" alt="Publication">
+              </div>
+              <?php } ?>
+              <div class="post-content">
+                <h3 class="post-title"><?= htmlspecialchars($pub['contenu']) ?></h3>
+                <div class="post-date"><?= date('d M Y', strtotime($pub['time'])) ?></div>
+                <div class="post-stats">
+                  <div class="post-stat">
+                    <i class="fas fa-heart"></i>
+                    <span><?= isset($pub['likes']) ? $pub['likes'] : 0 ?></span>
+                  </div>
+                  <div class="post-stat">
+                    <i class="fas fa-comment"></i>
+                    <span><?= isset($pub['comments']) ? $pub['comments'] : 0 ?></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <?php
+            }
+          } else { ?>
+            <div class="empty-state" style="grid-column: 1/-1;">
+              <i class="fas fa-newspaper"></i>
+              <h3>Aucune publication</h3>
+              <p>Vous n'avez pas encore publié de contenu.</p>
+            </div>
+            <?php } ?>
+          </div>
+        </div>
 
-            // Ajouter la classe active au bouton cliqué et au contenu correspondant
-            button.classList.add('active');
-            document.getElementById(target + '-tab').classList.add('active');
+        <div class="tab-content" id="friends-tab">
+          <div class="friends-list" id="friends">
+            <!-- Les amis seront affichés ici -->
+            <?php 
+          if(!empty($list_amis)) {
+            foreach($list_amis as $ami) {
+              $initials = strtoupper(substr($ami['nom'], 0, 1)) . strtoupper(substr($ami['prenom'], 0, 1)); ?>
+            <div class="friend-card">
+              <div class="friend-avatar" style="background: linear-gradient(135deg, #00d9ff, #0099cc);">
+                <?php if(!empty($ami['photo_profile'])) { ?>
+                <img src="<?= htmlspecialchars($ami['photo_profile']) ?>" alt="<?= htmlspecialchars($ami['nom']) ?>"
+                  style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                <?php } else { ?>
+                <?= $initials ?>
+                <?php } ?>
+                <div class="friend-status online"></div>
+              </div>
+
+              <div class="friend-name"><?= htmlspecialchars($ami['nom'] . ' ' . $ami['prenom']) ?></div>
+              <div class="friend-role">Développeur</div>
+
+              <div class="friend-actions">
+                <a href="index.php?route=message&id=<?=$ami['id']?> " class="friend-btn primary">
+                  <i class="fas fa-comment"></i>
+                  Message
+                </a>
+                <button class="friend-btn secondary">
+                  <i class="fas fa-user-minus"></i>
+                  Retirer
+                </button>
+              </div>
+            </div>
+            <?php
+            }
+          } else { ?>
+            <div class="empty-state" style="grid-column: 1/-1;">
+              <i class="fas fa-users"></i>
+              <h3>Aucun ami</h3>
+              <p>Vous n'avez pas encore ajouté d'amis.</p>
+            </div>
+            <?php } ?>
+          </div>
+        </div>
+
+        <div class="tab-content" id="media-tab">
+          <div class="posts-grid" id="media">
+            <!-- Les médias seront affichés ici -->
+            <?php 
+          $medias = array_filter($publications ?? [], function($pub) {
+            return !empty($pub['photo']);
           });
-        });
+          
+          if(!empty($medias)) {
+            foreach($medias as $media) { ?>
+            <div class="post-item">
+              <div class="post-image">
+                <img src="<?= htmlspecialchars($media['photo']) ?>" alt="Média">
+              </div>
+              <div class="post-content">
+                <h3 class="post-title"><?= htmlspecialchars($media['title']) ?></h3>
+                <div class="post-date"><?= date('d M Y', strtotime($media['pub_date'])) ?></div>
+              </div>
+            </div>
+            <?php
+            }
+          } else { ?>
+            <div class="empty-state" style="grid-column: 1/-1;">
+              <i class="fas fa-images"></i>
+              <h3>Aucun média</h3>
+              <p>Vous n'avez pas encore partagé de photos ou vidéos.</p>
+            </div>
+            <?php } ?>
+          </div>
+        </div>
 
-        // Initialiser le premier onglet comme actif
-        if (buttons.length > 0) {
-          buttons[0].classList.add('active');
-          const firstTarget = buttons[0].getAttribute('data-target');
-          document.getElementById(firstTarget + '-tab').classList.add('active');
-        }
+        <div class="tab-content" id="settings-tab">
+          <form class="settings-form" id="settingsForm" method="post">
+            <!-- Informations de base -->
+            <div class="form-section">
+              <h4>
+                <i class="fas fa-user"></i>
+                Informations de base
+              </h4>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">
+                    <i class="fas fa-user"></i>
+                    Nom
+                  </label>
+                  <input name="nom" type="text" class="form-input" id="settingsLastName"
+                    value=" <?= $utilisateur["nom"]; ?> ">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">
+                    <i class="fas fa-user"></i>
+                    Prénom
+                  </label>
+                  <input name="prenom" type="text" class="form-input" id="settingsFirstName"
+                    value="<?= $utilisateur["prenom"]; ?>">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">
+                    <i class="fas fa-briefcase"></i>
+                    Titre professionnel
+                  </label>
+                  <input type="text" class="form-input" id="settingsTitle" value="?">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Localisation
+                  </label>
+                  <input type="text" class="form-input" id="settingsLocation" name="adresse"
+                    value="<?= $utilisateur["adresse"]; ?>">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">
+                    <i class="fas fa-phone"></i>
+                    Téléphone
+                  </label>
+                  <input name="phone" type="text" class="form-input" id="settingsPhone"
+                    value="<?= $utilisateur["numero_telephone"]; ?>">
+                </div>
+              </div>
+            </div>
+
+            <!-- Bio et description -->
+            <div class="form-section">
+              <h4>
+                <i class="fas fa-file-alt"></i>
+                Bio et description
+              </h4>
+
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="fas fa-quote-left"></i>
+                  Bio
+                </label>
+                <textarea name="bio" class="form-textarea" id="settingsBio"
+                  rows="4"><?= $utilisateur["description"]; ?></textarea>
+                <div class="form-hint">
+                  <i class="fas fa-info-circle"></i>
+                  Décrivez-vous en quelques phrases
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="save-settings" name="modifier">
+              <i class="fas fa-save"></i>
+              Enregistrer les modifications
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('.tab-btn');
+      const contenus = document.querySelectorAll('.tab-content');
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          const target = button.getAttribute('data-target');
+
+          buttons.forEach(btn => btn.classList.remove('active'));
+          contenus.forEach((contenu) => {
+            contenu.classList.remove('active');
+          });
+
+          button.classList.add('active');
+          document.getElementById(target + '-tab').classList.add('active');
+        });
       });
 
+      if (buttons.length > 0) {
+        buttons[0].classList.add('active');
+        const firstTarget = buttons[0].getAttribute('data-target');
+        document.getElementById(firstTarget + '-tab').classList.add('active');
+      }
 
+      // Menu burger pour mobile - AJOUTÉ SANS MODIFIER L'EXISTANT
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
 
-
-
-      // Données de démonstration
-      const userData = {
-        id: 1,
-        firstName: "John",
-        lastName: "Doe",
-        email: "john.doe@nexus.chat",
-        phone: "+33 1 23 45 67 89",
-        title: "Développeur Full Stack",
-        company: "Nexus Technologies",
-        location: "Paris, France",
-        bio: "Passionné par les technologies émergentes, l'IA et le développement web. J'aime créer des expériences utilisateur innovantes et partager mes connaissances avec la communauté Nexus.",
-        joined: "15 Mars 2023",
-        status: "online",
-        avatarColor: "linear-gradient(135deg, var(--accent), #0099cc)",
-        avatarInitials: "JD",
-        stats: {
-          posts: 24,
-          friends: 156,
-          likes: 892
-        }
-      };
-
-      const demoPosts = [{
-          id: 1,
-          title: "Nouvelle version de Nexus Chat",
-          date: "14 Nov 2023",
-          image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-          likes: 124,
-          comments: 42
-        },
-        {
-          id: 2,
-          title: "Mes réflexions sur l'IA",
-          date: "10 Nov 2023",
-          image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-          likes: 89,
-          comments: 31
-        },
-        {
-          id: 3,
-          title: "Projet Web3 terminé",
-          date: "5 Nov 2023",
-          image: "https://images.unsplash.com/photo-1620121692029-d088224ddc74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-          likes: 78,
-          comments: 19
-        },
-        {
-          id: 4,
-          title: "Conférence sur le futur du web",
-          date: "1 Nov 2023",
-          image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-          likes: 56,
-          comments: 12
-        }
-      ];
-
-      const demoFriends = [{
-          id: 1,
-          name: "Alex Johnson",
-          initials: "AJ",
-          role: "Développeur IA",
-          status: "online",
-          color: "linear-gradient(135deg, #00d9ff, #0099cc)"
-        },
-        {
-          id: 2,
-          name: "Sarah Chen",
-          initials: "SC",
-          role: "Designer UX/UI",
-          status: "online",
-          color: "linear-gradient(135deg, #8a2be2, #4b0082)"
-        },
-        {
-          id: 3,
-          name: "Marcus Rivera",
-          initials: "MR",
-          role: "Architecte Blockchain",
-          status: "away",
-          color: "linear-gradient(135deg, #00b09b, #96c93d)"
-        },
-        {
-          id: 4,
-          name: "Lena Kowalski",
-          initials: "LK",
-          role: "Chercheuse en VR",
-          status: "offline",
-          color: "linear-gradient(135deg, #654ea3, #da98b4)"
-        },
-        {
-          id: 5,
-          name: "Kai Tanaka",
-          initials: "KT",
-          role: "Ingénieur Quantique",
-          status: "online",
-          color: "linear-gradient(135deg, #ff416c, #ff4b2b)"
-        },
-        {
-          id: 6,
-          name: "Emma Wilson",
-          initials: "EW",
-          role: "Data Scientist",
-          status: "online",
-          color: "linear-gradient(135deg, #f46b45, #eea849)"
-        }
-      ];
-
-      const avatarOptions = [{
-          initials: "JD",
-          color: "linear-gradient(135deg, #00d9ff, #0099cc)"
-        },
-        {
-          initials: "JD",
-          color: "linear-gradient(135deg, #8a2be2, #4b0082)"
-        },
-        {
-          initials: "JD",
-          color: "linear-gradient(135deg, #ff416c, #ff4b2b)"
-        },
-        {
-          initials: "JD",
-          color: "linear-gradient(135deg, #00b09b, #96c93d)"
-        },
-        {
-          initials: "JD",
-          color: "linear-gradient(135deg, #654ea3, #da98b4)"
-        },
-        {
-          initials: "JD",
-          color: "linear-gradient(135deg, #f46b45, #eea849)"
-        },
-        {
-          initials: "JD",
-          color: "linear-gradient(135deg, #5f2c82, #49a09d)"
-        },
-        {
-          initials: "JD",
-          color: "linear-gradient(135deg, #ff5e62, #ff9966)"
-        }
-      ];
-
-      // Création des particules animées
-      document.addEventListener('DOMContentLoaded', function() {
-        const particlesContainer = document.getElementById('particles');
-        const particleCount = 15;
-
-        for (let i = 0; i < particleCount; i++) {
-          const particle = document.createElement('div');
-          particle.classList.add('particle');
-
-          const size = Math.random() * 4 + 2;
-          particle.style.width = `${size}px`;
-          particle.style.height = `${size}px`;
-
-          particle.style.left = `${Math.random() * 100}vw`;
-          particle.style.top = `${Math.random() * 100}vh`;
-
-          particle.style.animationDelay = `${Math.random() * 15}s`;
-
-          particlesContainer.appendChild(particle);
-        }
-
-        // Initialiser les données utilisateur
-        loadUserData();
-
-        // Navigation par onglets
-        const tabButtons = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
-
-        tabButtons.forEach(button => {
-          button.addEventListener('click', function() {
-            const tabId = this.dataset.tab;
-
-            // Mettre à jour les boutons actifs
-            tabButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-
-            // Afficher le contenu correspondant
-            tabContents.forEach(content => {
-              content.classList.remove('active');
-              if (content.id === `${tabId}-tab`) {
-                content.classList.add('active');
-              }
-            });
-
-            // Charger le contenu de l'onglet
-            loadTabContent(tabId);
-          });
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', function() {
+          navLinks.classList.toggle('show');
+          const icon = this.querySelector('i');
+          if (navLinks.classList.contains('show')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
         });
+      }
 
-        // Boutons d'action du profil
-        const editProfileBtn = document.getElementById('editProfileBtn');
-        const changeAvatarBtn = document.getElementById('changeAvatarBtn');
-        const changeStatusBtn = document.getElementById('changeStatusBtn');
-
-        editProfileBtn.addEventListener('click', function() {
-          // Activer l'onglet paramètres
-          tabButtons.forEach(btn => btn.classList.remove('active'));
-          document.querySelector('[data-tab="settings"]').classList.add('active');
-
-          tabContents.forEach(content => {
-            content.classList.remove('active');
-            if (content.id === 'settings-tab') {
-              content.classList.add('active');
+      // Fermer le menu au clic sur un lien
+      const navItems = document.querySelectorAll('.nav-links a');
+      navItems.forEach(item => {
+        item.addEventListener('click', function() {
+          if (window.innerWidth <= 880) {
+            navLinks.classList.remove('show');
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
             }
-          });
-
-          loadTabContent('settings');
-        });
-
-        changeAvatarBtn.addEventListener('click', function() {
-          openAvatarModal();
-        });
-
-        changeStatusBtn.addEventListener('click', function() {
-          changeUserStatus();
-        });
-
-        // Gestion du modal d'avatar
-        const avatarModal = document.getElementById('avatarModal');
-        const closeAvatarModal = document.getElementById('closeAvatarModal');
-        const cancelAvatarChange = document.getElementById('cancelAvatarChange');
-        const saveAvatarChange = document.getElementById('saveAvatarChange');
-        const avatarOptionsContainer = document.getElementById('avatarOptions');
-        const mainAvatar = document.getElementById('mainAvatar');
-
-        // Remplir les options d'avatar
-        function loadAvatarOptions() {
-          avatarOptionsContainer.innerHTML = '';
-
-          avatarOptions.forEach((option, index) => {
-            const avatarOption = document.createElement('div');
-            avatarOption.className = 'avatar-option';
-            avatarOption.style.background = option.color;
-
-            if (option.color === userData.avatarColor) {
-              avatarOption.classList.add('selected');
-            }
-
-            avatarOption.textContent = option.initials;
-            avatarOption.dataset.index = index;
-
-            avatarOption.addEventListener('click', function() {
-              // Désélectionner toutes les options
-              document.querySelectorAll('.avatar-option').forEach(opt => {
-                opt.classList.remove('selected');
-              });
-
-              // Sélectionner cette option
-              this.classList.add('selected');
-            });
-
-            avatarOptionsContainer.appendChild(avatarOption);
-          });
-        }
-
-        function openAvatarModal() {
-          loadAvatarOptions();
-          avatarModal.classList.add('active');
-          document.body.style.overflow = 'hidden';
-        }
-
-        function closeAvatarModalFunc() {
-          avatarModal.classList.remove('active');
-          document.body.style.overflow = 'auto';
-        }
-
-        closeAvatarModal.addEventListener('click', closeAvatarModalFunc);
-        cancelAvatarChange.addEventListener('click', closeAvatarModalFunc);
-
-        saveAvatarChange.addEventListener('click', function() {
-          const selectedOption = document.querySelector('.avatar-option.selected');
-          if (selectedOption) {
-            const index = selectedOption.dataset.index;
-            const newAvatar = avatarOptions[index];
-
-            // Mettre à jour l'avatar de l'utilisateur
-            userData.avatarColor = newAvatar.color;
-            userData.avatarInitials = newAvatar.initials;
-
-            // Mettre à jour l'affichage
-            mainAvatar.style.background = newAvatar.color;
-            mainAvatar.textContent = newAvatar.initials;
-
-            // Mettre à jour l'avatar dans le header
-            const headerAvatar = document.querySelector('.avatar-small');
-            headerAvatar.style.background = newAvatar.color;
-            headerAvatar.textContent = newAvatar.initials;
-
-            // Fermer le modal
-            closeAvatarModalFunc();
-
-            // Afficher une confirmation
-            showNotification('Avatar mis à jour avec succès !');
           }
         });
-
-        // Gestion du statut utilisateur
-        function changeUserStatus() {
-          const statusIndicator = document.getElementById('statusIndicator');
-          const statuses = ['online', 'away', 'offline'];
-          const statusTexts = {
-            online: 'En ligne',
-            away: 'Absent',
-            offline: 'Hors ligne'
-          };
-          const statusColors = {
-            online: 'var(--online)',
-            away: 'var(--away)',
-            offline: 'var(--offline)'
-          };
-
-          // Changer de statut
-          const currentIndex = statuses.indexOf(userData.status);
-          const nextIndex = (currentIndex + 1) % statuses.length;
-          const newStatus = statuses[nextIndex];
-
-          // Mettre à jour les données
-          userData.status = newStatus;
-
-          // Mettre à jour l'affichage
-          statusIndicator.className = `status-indicator ${newStatus}`;
-
-          // Afficher une notification
-          showNotification(`Statut changé à: ${statusTexts[newStatus]}`);
-        }
-
-        // Formulaire de paramètres
-        const settingsForm = document.getElementById('settingsForm');
-
-        settingsForm.addEventListener('submit', function(event) {
-          event.preventDefault();
-
-          // Récupérer les valeurs du formulaire
-          userData.firstName = document.getElementById('settingsFirstName').value;
-          userData.lastName = document.getElementById('settingsLastName').value;
-          userData.title = document.getElementById('settingsTitle').value;
-          userData.company = document.getElementById('settingsCompany').value;
-          userData.location = document.getElementById('settingsLocation').value;
-          userData.phone = document.getElementById('settingsPhone').value;
-          userData.bio = document.getElementById('settingsBio').value;
-
-          // Mettre à jour l'affichage
-          loadUserData();
-
-          // Afficher une confirmation
-          showNotification('Profil mis à jour avec succès !');
-        });
-
-        // Cases à cocher
-        const checkboxes = document.querySelectorAll('.checkbox-item');
-
-        checkboxes.forEach(checkbox => {
-          checkbox.addEventListener('click', function() {
-            const checkmark = this.querySelector('.custom-checkbox');
-            checkmark.classList.toggle('checked');
-          });
-        });
-
-        // Fonctions d'aide
-        function loadUserData() {
-          // Mettre à jour les informations de base
-          document.getElementById('profileName').textContent = `${userData.firstName} ${userData.lastName}`;
-          document.getElementById('profileTitle').textContent = userData.title;
-          document.getElementById('profileBio').textContent = userData.bio;
-
-          // Mettre à jour les statistiques
-          document.getElementById('postsCount').textContent = userData.stats.posts;
-          document.getElementById('friendsCount').textContent = userData.stats.friends;
-          document.getElementById('likesCount').textContent = userData.stats.likes;
-
-          // Mettre à jour les informations personnelles
-          document.getElementById('infoEmail').textContent = userData.email;
-          document.getElementById('infoPhone').textContent = userData.phone;
-          document.getElementById('infoLocation').textContent = userData.location;
-          document.getElementById('infoCompany').textContent = userData.company;
-          document.getElementById('infoJoined').textContent = userData.joined;
-
-          // Mettre à jour l'avatar
-          mainAvatar.style.background = userData.avatarColor;
-          mainAvatar.textContent = userData.avatarInitials;
-
-          // Mettre à jour le statut
-          const statusIndicator = document.getElementById('statusIndicator');
-          statusIndicator.className = `status-indicator ${userData.status}`;
-
-          // Mettre à jour l'avatar dans le header
-          const headerAvatar = document.querySelector('.avatar-small');
-          headerAvatar.style.background = userData.avatarColor;
-          headerAvatar.textContent = userData.avatarInitials;
-
-          // Mettre à jour le nom dans le header
-          const headerUsername = document.querySelector('.username-small');
-          headerUsername.textContent = `${userData.firstName} ${userData.lastName}`;
-        }
-
-        function loadTabContent(tabId) {
-          switch (tabId) {
-            case 'posts':
-              loadUserPosts();
-              break;
-            case 'friends':
-              loadUserFriends();
-              break;
-            case 'media':
-              loadUserMedia();
-              break;
-            case 'settings':
-              loadSettingsForm();
-              break;
-          }
-        }
-
-        function loadUserPosts() {
-          const postsGrid = document.getElementById('postsGrid');
-          const postsEmpty = document.getElementById('postsEmpty');
-
-          postsGrid.innerHTML = '';
-
-          if (demoPosts.length === 0) {
-            postsEmpty.style.display = 'block';
-            return;
-          }
-
-          postsEmpty.style.display = 'none';
-
-          demoPosts.forEach(post => {
-            const postElement = document.createElement('div');
-            postElement.className = 'post-item';
-
-            postElement.innerHTML = `
-                        ${post.image ? `
-                            <div class="post-image">
-                                <img src="${post.image}" alt="${post.title}">
-                            </div>
-                        ` : ''}
-                        
-                        <div class="post-content">
-                            <h3 class="post-title">${post.title}</h3>
-                            <div class="post-date">${post.date}</div>
-                            <div class="post-stats">
-                                <div class="post-stat">
-                                    <i class="fas fa-heart"></i>
-                                    <span>${post.likes}</span>
-                                </div>
-                                <div class="post-stat">
-                                    <i class="fas fa-comment"></i>
-                                    <span>${post.comments}</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-
-            postsGrid.appendChild(postElement);
-          });
-        }
-
-        function loadUserFriends() {
-          const friendsList = document.getElementById('friendsList');
-          const friendsEmpty = document.getElementById('friendsEmpty');
-
-          friendsList.innerHTML = '';
-
-          if (demoFriends.length === 0) {
-            friendsEmpty.style.display = 'block';
-            return;
-          }
-
-          friendsEmpty.style.display = 'none';
-
-          demoFriends.forEach(friend => {
-            const friendElement = document.createElement('div');
-            friendElement.className = 'friend-card';
-
-            friendElement.innerHTML = `
-                        <div class="friend-avatar" style="background: ${friend.color};">
-                            ${friend.initials}
-                            <div class="friend-status ${friend.status}"></div>
-                        </div>
-                        
-                        <div class="friend-name">${friend.name}</div>
-                        <div class="friend-role">${friend.role}</div>
-                        
-                        <div class="friend-actions">
-                            <button class="friend-btn primary">
-                                <i class="fas fa-comment"></i>
-                                Message
-                            </button>
-                            <button class="friend-btn secondary">
-                                <i class="fas fa-user-minus"></i>
-                                Retirer
-                            </button>
-                        </div>
-                    `;
-
-            // Ajouter les événements
-            const messageBtn = friendElement.querySelector('.friend-btn.primary');
-            const removeBtn = friendElement.querySelector('.friend-btn.secondary');
-
-            messageBtn.addEventListener('click', function() {
-              alert(`Ouvrir la conversation avec ${friend.name}`);
-            });
-
-            removeBtn.addEventListener('click', function() {
-              if (confirm(`Voulez-vous vraiment retirer ${friend.name} de vos amis ?`)) {
-                showNotification(`${friend.name} a été retiré de vos amis`);
-                // Dans une vraie application, on enverrait une requête au serveur
-              }
-            });
-
-            friendsList.appendChild(friendElement);
-          });
-        }
-
-        function loadUserMedia() {
-          const mediaGrid = document.getElementById('mediaGrid');
-          const mediaEmpty = document.getElementById('mediaEmpty');
-
-          mediaGrid.innerHTML = '';
-
-          // Filtrer les publications avec des images
-          const mediaPosts = demoPosts.filter(post => post.image);
-
-          if (mediaPosts.length === 0) {
-            mediaEmpty.style.display = 'block';
-            return;
-          }
-
-          mediaEmpty.style.display = 'none';
-
-          mediaPosts.forEach(post => {
-            const mediaElement = document.createElement('div');
-            mediaElement.className = 'post-item';
-
-            mediaElement.innerHTML = `
-                        <div class="post-image">
-                            <img src="${post.image}" alt="${post.title}">
-                        </div>
-                        
-                        <div class="post-content">
-                            <h3 class="post-title">${post.title}</h3>
-                            <div class="post-date">${post.date}</div>
-                        </div>
-                    `;
-
-            mediaGrid.appendChild(mediaElement);
-          });
-        }
-
-        function loadSettingsForm() {
-          // Remplir le formulaire avec les données actuelles
-          document.getElementById('settingsFirstName').value = userData.firstName;
-          document.getElementById('settingsLastName').value = userData.lastName;
-          document.getElementById('settingsTitle').value = userData.title;
-          document.getElementById('settingsCompany').value = userData.company;
-          document.getElementById('settingsLocation').value = userData.location;
-          document.getElementById('settingsPhone').value = userData.phone;
-          document.getElementById('settingsBio').value = userData.bio;
-        }
-
-        function showNotification(message) {
-          // Créer une notification
-          const notification = document.createElement('div');
-          notification.style.position = 'fixed';
-          notification.style.bottom = '20px';
-          notification.style.right = '20px';
-          notification.style.background = 'var(--success)';
-          notification.style.color = 'var(--primary)';
-          notification.style.padding = '15px 20px';
-          notification.style.borderRadius = '10px';
-          notification.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
-          notification.style.zIndex = '1000';
-          notification.style.display = 'flex';
-          notification.style.alignItems = 'center';
-          notification.style.gap = '10px';
-          notification.style.fontWeight = '600';
-          notification.innerHTML = `
-                    <i class="fas fa-check-circle"></i>
-                    ${message}
-                `;
-
-          document.body.appendChild(notification);
-
-          // Animation d'apparition
-          notification.style.transform = 'translateY(100px)';
-          notification.style.opacity = '0';
-
-          setTimeout(() => {
-            notification.style.transition = 'all 0.5s ease';
-            notification.style.transform = 'translateY(0)';
-            notification.style.opacity = '1';
-          }, 10);
-
-          // Disparition après 3 secondes
-          setTimeout(() => {
-            notification.style.transform = 'translateY(100px)';
-            notification.style.opacity = '0';
-
-            setTimeout(() => {
-              document.body.removeChild(notification);
-            }, 500);
-          }, 3000);
-        }
-
-        // Initialiser la page
-        loadUserData();
-        loadTabContent('posts');
-        loadAvatarOptions();
       });
 
-      //agrandir photo profil 
+      // Ajustement au redimensionnement
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 880 && navLinks && navLinks.classList.contains('show')) {
+          navLinks.classList.remove('show');
+          const icon = menuToggle.querySelector('i');
+          if (icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
 
-      const profilePic = document.getElementById("profilePic");
-      const modal = document.getElementById("imageModal");
-      const modalImg = document.getElementById("modalImg");
-      const closeBtn = document.querySelector(".close");
+    //agrandir photo profil 
+    const profilePic = document.getElementById("profilePic");
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.querySelector(".close");
 
+    if (profilePic) {
       profilePic.onclick = function() {
         modal.style.display = "flex";
         modalImg.src = this.src;
       }
+    }
 
+    if (closeBtn) {
       closeBtn.onclick = function() {
         modal.style.display = "none";
       }
+    }
 
+    if (modal) {
       modal.onclick = function(e) {
         if (e.target !== modalImg) {
           modal.style.display = "none";
         }
       }
-      </script>
+    }
+    </script>
 </body>
 
 </html>

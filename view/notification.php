@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notifications | Nexus Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Notifications | SparkNET</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
   * {
@@ -116,41 +116,59 @@
     opacity: 0.05;
   }
 
+  /* Header avec navigation responsive */
   header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 5%;
-    background-color: rgba(10, 14, 23, 0.9);
+    padding: 15px 5%;
+    background-color: rgba(10, 14, 23, 0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(0, 217, 255, 0.1);
     position: sticky;
     top: 0;
     z-index: 100;
+    gap: 15px;
+    flex-wrap: wrap;
   }
 
   .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 1.8rem;
-    font-weight: 700;
+    gap: 10px;
+    font-size: 1.6rem;
+    font-weight: 800;
     color: var(--accent);
     text-shadow: 0 0 10px var(--accent-glow);
     text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 1px;
   }
 
   .logo i {
-    font-size: 2.2rem;
+    font-size: 2rem;
     filter: drop-shadow(0 0 5px var(--accent));
+  }
+
+  /* Menu burger pour mobile */
+  .menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .menu-toggle:hover {
+    transform: scale(1.1);
+    text-shadow: 0 0 10px var(--accent-glow);
   }
 
   .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 25px;
+    flex-wrap: wrap;
   }
-
-
 
   .nav-links a {
     color: var(--text);
@@ -162,10 +180,13 @@
     transition: all 0.3s ease;
     padding: 8px 0;
     position: relative;
+    font-size: 0.95rem;
+    white-space: nowrap;
   }
 
   .nav-links a:hover {
     color: var(--accent);
+    transform: translateY(-2px);
   }
 
   .nav-links a.active {
@@ -180,11 +201,12 @@
     width: 100%;
     height: 2px;
     background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
   }
 
   .chat-action-btn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.05);
     display: flex;
@@ -193,8 +215,9 @@
     cursor: pointer;
     transition: all 0.3s ease;
     color: var(--text);
-    font-size: 1.1rem;
+    font-size: 1rem;
     text-decoration: none;
+    flex-shrink: 0;
   }
 
   .chat-action-btn:hover {
@@ -203,11 +226,11 @@
     transform: translateY(-3px);
   }
 
-
   .notification-header-actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
   }
 
   .notification-count {
@@ -249,40 +272,44 @@
     cursor: pointer;
     text-decoration: none;
     color: azure;
+    flex-wrap: wrap;
   }
 
   .avatar-small {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--accent), #0099cc);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    overflow: hidden;
   }
 
   .username-small {
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 
   .photo_profil {
-
     width: 100%;
     height: 100%;
     border-radius: 50%;
+    object-fit: cover;
   }
 
   .main-container {
     display: flex;
     flex: 1;
-    padding: 30px 5%;
+    padding: 25px 5%;
     max-width: 1400px;
     margin: 0 auto;
     width: 100%;
-    gap: 30px;
+    gap: 25px;
   }
 
   .notifications-sidebar {
@@ -316,7 +343,7 @@
 
   .stats-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 15px;
   }
 
@@ -329,6 +356,7 @@
     border-radius: 10px;
     transition: all 0.3s ease;
     cursor: pointer;
+    text-align: center;
   }
 
   .stat-item:hover {
@@ -448,6 +476,7 @@
     color: var(--text);
     font-size: 0.95rem;
     flex: 1;
+    word-wrap: break-word;
   }
 
   .filter-badge {
@@ -457,6 +486,7 @@
     border-radius: 10px;
     font-size: 0.8rem;
     font-weight: 600;
+    white-space: nowrap;
   }
 
   .quick-actions-card {
@@ -499,6 +529,8 @@
     gap: 10px;
     background: rgba(255, 255, 255, 0.05);
     color: var(--text);
+    width: 100%;
+    text-align: left;
   }
 
   .action-button:hover {
@@ -509,24 +541,28 @@
 
   .action-button i {
     font-size: 1rem;
+    width: 20px;
   }
 
   .notifications-content {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 20px;
+    min-width: 0;
   }
 
   .notifications-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+    gap: 15px;
   }
 
   .notifications-header h2 {
-    font-size: 2rem;
+    font-size: 1.8rem;
     color: var(--text);
     display: flex;
     align-items: center;
@@ -539,11 +575,12 @@
 
   .notifications-actions {
     display: flex;
-    gap: 15px;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .header-button {
-    padding: 10px 20px;
+    padding: 10px 15px;
     border-radius: 8px;
     border: none;
     font-weight: 600;
@@ -553,6 +590,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    white-space: nowrap;
   }
 
   .header-button.primary {
@@ -578,20 +616,24 @@
 
   .time-filter {
     display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 15px;
     flex-wrap: wrap;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .time-filter-btn {
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 20px;
     border: 1px solid rgba(0, 217, 255, 0.2);
     background: rgba(255, 255, 255, 0.05);
     color: var(--text);
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     transition: all 0.3s ease;
+    white-space: nowrap;
   }
 
   .time-filter-btn.active {
@@ -676,13 +718,13 @@
   }
 
   .notification-icon {
-    width: 50px;
-    height: 50px;
+    width: 45px;
+    height: 45px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     flex-shrink: 0;
   }
 
@@ -716,43 +758,50 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
   }
 
   .notification-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .notification-title {
     font-weight: 600;
     font-size: 1rem;
     line-height: 1.4;
+    word-wrap: break-word;
   }
 
   .notification-time {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: var(--text-dim);
     flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .notification-text {
     color: var(--text-dim);
     line-height: 1.5;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    word-wrap: break-word;
   }
 
   .notification-actions {
     display: flex;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
   }
 
   .notification-btn {
     padding: 6px 12px;
     border-radius: 6px;
     border: none;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -790,7 +839,7 @@
 
   .empty-state {
     text-align: center;
-    padding: 60px 20px;
+    padding: 50px 20px;
     color: var(--text-dim);
   }
 
@@ -801,7 +850,7 @@
   }
 
   .empty-state h3 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     margin-bottom: 10px;
     color: var(--text-dim);
   }
@@ -810,6 +859,7 @@
     max-width: 400px;
     margin: 0 auto;
     line-height: 1.6;
+    font-size: 0.95rem;
   }
 
   /* Modal de prévisualisation de notification */
@@ -827,6 +877,7 @@
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
+    padding: 20px;
   }
 
   .notification-modal.active {
@@ -838,9 +889,11 @@
     background: var(--card-bg);
     border-radius: 15px;
     border: 1px solid rgba(0, 217, 255, 0.1);
-    padding: 30px;
+    padding: 25px;
     max-width: 500px;
-    width: 90%;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     animation: modalAppear 0.3s ease;
   }
@@ -862,16 +915,18 @@
     align-items: center;
     gap: 15px;
     margin-bottom: 20px;
+    flex-wrap: wrap;
   }
 
   .notification-modal-icon {
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
+    flex-shrink: 0;
   }
 
   .notification-modal-title {
@@ -879,12 +934,13 @@
   }
 
   .notification-modal-title h3 {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     margin-bottom: 5px;
+    word-wrap: break-word;
   }
 
   .notification-modal-time {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--text-dim);
   }
 
@@ -901,11 +957,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   .close-modal:hover {
     background: rgba(255, 255, 255, 0.1);
     color: var(--accent);
+    transform: rotate(90deg);
   }
 
   .notification-modal-body {
@@ -915,18 +973,34 @@
     padding: 15px;
     background: rgba(255, 255, 255, 0.03);
     border-radius: 10px;
+    word-wrap: break-word;
   }
 
   .notification-modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 15px;
+    flex-wrap: wrap;
   }
 
-  /* Responsive */
+  /* Responsive Design */
+
+  /* Desktop moyen */
+  @media (max-width: 1200px) {
+    .notifications-sidebar {
+      width: 280px;
+    }
+
+    .notifications-header h2 {
+      font-size: 1.6rem;
+    }
+  }
+
+  /* Tablette paysage */
   @media (max-width: 1024px) {
     .main-container {
       flex-direction: column;
+      gap: 20px;
     }
 
     .notifications-sidebar {
@@ -936,25 +1010,82 @@
     .stats-grid {
       grid-template-columns: repeat(4, 1fr);
     }
+
+    .nav-links {
+      gap: 20px;
+    }
+
+    .nav-links a span {
+      display: none;
+    }
+
+    .nav-links a i {
+      font-size: 1.2rem;
+    }
   }
 
-  @media (max-width: 768px) {
+  /* Tablette portrait */
+  @media (max-width: 880px) {
     header {
-      flex-direction: column;
-      gap: 15px;
-      padding: 15px 5%;
+      flex-wrap: wrap;
+      padding: 12px 5%;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      order: 0;
+    }
+
+    .menu-toggle {
+      display: block;
+      order: 1;
     }
 
     .nav-links {
-      flex-wrap: wrap;
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 0;
+      background-color: rgba(10, 14, 23, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      margin-top: 10px;
+      order: 3;
+    }
+
+    .nav-links.show {
+      display: flex;
+    }
+
+    .nav-links a {
+      width: 100%;
+      text-align: center;
+      padding: 12px;
       justify-content: center;
-      gap: 15px;
+    }
+
+    .nav-links a span {
+      display: inline-block;
+    }
+
+    .nav-links a.active::after {
+      width: 30%;
+      left: 35%;
+    }
+
+    .notification-header-actions {
+      order: 2;
+    }
+
+    .username-small {
+      display: none;
     }
 
     .notifications-header {
       flex-direction: column;
       align-items: flex-start;
-      gap: 15px;
     }
 
     .notifications-actions {
@@ -962,27 +1093,24 @@
       justify-content: space-between;
     }
 
+    .time-filter {
+      width: 100%;
+      overflow-x: auto;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .main-container {
+      padding: 20px 4%;
+    }
+
     .stats-grid {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .notification-header {
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .notification-actions {
-      flex-wrap: wrap;
-    }
-
-    .floating-element {
-      display: none;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .stats-grid {
-      grid-template-columns: 1fr;
+    .stat-number {
+      font-size: 1.5rem;
     }
 
     .notification-item {
@@ -991,6 +1119,158 @@
 
     .notification-icon {
       align-self: flex-start;
+    }
+
+    .notification-header {
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .notification-time {
+      align-self: flex-start;
+    }
+
+    .notification-actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .header-button {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .header-button span {
+      display: none;
+    }
+
+    .header-button i {
+      font-size: 1rem;
+    }
+
+    .floating-element {
+      display: none;
+    }
+
+    .filter-option {
+      padding: 8px;
+    }
+
+    .filter-label {
+      font-size: 0.9rem;
+    }
+  }
+
+  /* Petit mobile */
+  @media (max-width: 480px) {
+    .logo {
+      font-size: 1.2rem;
+    }
+
+    .logo i {
+      font-size: 1.5rem;
+    }
+
+    .avatar-small {
+      width: 35px;
+      height: 35px;
+      font-size: 1rem;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-item {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 12px 15px;
+    }
+
+    .stat-icon {
+      margin-bottom: 0;
+      margin-right: 10px;
+    }
+
+    .stat-number {
+      font-size: 1.3rem;
+      margin-bottom: 0;
+      margin-right: 10px;
+    }
+
+    .stat-label {
+      flex: 1;
+      text-align: left;
+    }
+
+    .filter-option {
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      min-width: 120px;
+    }
+
+    .notification-icon {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+    }
+
+    .notification-title {
+      font-size: 0.95rem;
+    }
+
+    .notification-text {
+      font-size: 0.85rem;
+    }
+
+    .notification-btn {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+    }
+
+    .empty-state {
+      padding: 30px 15px;
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+    }
+
+    .empty-state h3 {
+      font-size: 1.2rem;
+    }
+
+    .empty-state p {
+      font-size: 0.85rem;
+    }
+
+    .notification-modal-actions {
+      flex-direction: column;
+    }
+
+    .notification-modal-actions button {
+      width: 100%;
+    }
+
+    .group-header {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Support des écrans tactiles */
+  @media (hover: none) and (pointer: coarse) {
+
+    .stat-item:hover,
+    .action-button:hover,
+    .notification-item:hover {
+      transform: none;
+    }
+
+    .stat-item:active,
+    .action-button:active {
+      transform: translateY(-2px);
     }
   }
   </style>
@@ -1042,10 +1322,15 @@
   <header>
     <a href="index.html" class="logo">
       <i class="fas fa-comments"></i>
-      <span>NEXUS CHAT</span>
+      <span>SparkNET</span>
     </a>
 
-    <nav class="nav-links">
+    <!-- Menu burger pour mobile -->
+    <div class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
       <a href="index.php?route=message">
         <i class="fas fa-comment-dots"></i>
         <span>Chat</span>
@@ -1063,34 +1348,29 @@
         <span>Profil</span>
       </a>
       <a href="index.php?route=deconnexion">
-        <i class="fas fa-compass"></i>
-        <span>Se deconnecter</span>
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Déconnexion</span>
       </a>
     </nav>
 
     <div class="notification-header-actions">
-
-
       <a href="index.php?route=profile" class="user-profile-header">
-        <?php
-                if (empty($utilisateur["photo_profile"])) {?>
-        <div class="avatar-small"><?=strtoupper( substr($utilisateur["nom"], 0, 1));
-                ?><?=strtoupper(  substr($utilisateur["prenom"], 0, 1) )?>
+        <?php if (empty($utilisateur["photo_profile"])) { ?>
+        <div class="avatar-small">
+          <?= strtoupper(substr($utilisateur["nom"], 0, 1)) ?><?= strtoupper(substr($utilisateur["prenom"], 0, 1)) ?>
         </div>
-        <?php }else{?>
-        <div class="user-profile-header">
-          <div class="avatar-small">
-
-            <img src="<?= $utilisateur["photo_profile"]  ?>" alt="" class="photo_profil">
-          </div>
-          <?php } ?>
-          <div class="username-small"><?= $utilisateur["nom"]; ?> <?= $utilisateur["prenom"]?></div>
+        <?php } else { ?>
+        <div class="avatar-small">
+          <img src="<?= $utilisateur["photo_profile"] ?>" alt="" class="photo_profil">
         </div>
+        <?php } ?>
+        <div class="username-small"><?= $utilisateur["nom"] ?> <?= $utilisateur["prenom"] ?></div>
       </a>
 
       <a href="index.php?route=parametre" class="chat-action-btn" title="Paramètres">
         <i class="fas fa-cog"></i>
       </a>
+    </div>
   </header>
 
   <!-- Contenu principal -->
@@ -1221,11 +1501,11 @@
         <div class="notifications-actions">
           <button class="header-button secondary" id="refreshBtn">
             <i class="fas fa-sync-alt"></i>
-            Actualiser
+            <span>Actualiser</span>
           </button>
           <button class="header-button primary" id="newNotificationBtn">
             <i class="fas fa-plus"></i>
-            Nouvelle notification
+            <span>Nouvelle</span>
           </button>
         </div>
       </div>
@@ -1239,752 +1519,137 @@
       </div>
 
       <div class="notifications-list" id="notificationsList">
-        <!-- Les notifications seront ajoutées ici dynamiquement -->
-        <div class="${iconClass}">
-          <i class="${notification.icon}"></i>
-        </div>
-
-        <?php if(empty($select_notifs)){?>
-
+        <?php if(empty($select_notifs)) { ?>
         <div class="empty-state" id="emptyState">
           <i class="fas fa-bell-slash"></i>
           <h3>Aucune notification</h3>
           <p>Vous n'avez aucune notification pour le moment. Lorsque vous recevrez des notifications, elles apparaîtront
             ici.</p>
         </div>
-
-        <?php }else{?>
-        <div class="notification-content">
-          <div class="notification-header">
-            <?php foreach($select_notifs as $select_notification):?>
-            <div class="notification-title"><?=$select_notification["notif_title"]?></div>
-            <div class="notification-time"><?=$select_notification["notif_date"]?></div>
+        <?php } else { ?>
+        <?php foreach($select_notifs as $select_notification): ?>
+        <div class="notification-item">
+          <div class="notification-icon message">
+            <i class="fas fa-bell"></i>
           </div>
-
-          <div class="notification-text"><?=$select_notification["notif_content"]?></div>
-
-          <?php endforeach;?>
+          <div class="notification-content">
+            <div class="notification-header">
+              <div class="notification-title"><?= $select_notification["notif_title"] ?></div>
+              <div class="notification-time"><?= $select_notification["notif_date"] ?></div>
+            </div>
+            <div class="notification-text"><?= $select_notification["notif_content"] ?></div>
+          </div>
         </div>
-        <?php }?>
-
+        <?php endforeach; ?>
+        <?php } ?>
       </div>
-      <!-- <div class="notification-actions">
-                                ${notification.actions.map((action, index) => `
-                                    <button class="notification-btn ${index === 0 ? 'primary' : 'secondary'}" data-action="${action}">
-                                        ${action}
-                                    </button>
-                                `).join('')}
-                                <button class="notification-btn secondary" data-action="delete">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                        ` : ''} -->
-
-
-
     </div>
   </div>
 
   <script>
-  // // Données de démonstration pour les notifications
-  // const demoNotifications = [
-  //     {
-  //         id: 1,
-  //         type: "message",
-  //         icon: "fas fa-comment",
-  //         title: "Nouveau message d'Alex Johnson",
-  //         text: "Alex vous a envoyé un message dans la conversation 'Projet Nexus' : 'As-tu terminé le design de l\'interface ?'",
-  //         time: "Il y a 5 minutes",
-  //         timestamp: new Date(Date.now() - 5 * 60 * 1000),
-  //         unread: true,
-  //         actions: ["Voir", "Répondre"]
-  //     },
-  //     {
-  //         id: 2,
-  //         type: "friend",
-  //         icon: "fas fa-user-plus",
-  //         title: "Nouvelle demande d'ami",
-  //         text: "Sarah Chen vous a envoyé une demande d'ami. Acceptez pour commencer à discuter.",
-  //         time: "Il y a 15 minutes",
-  //         timestamp: new Date(Date.now() - 15 * 60 * 1000),
-  //         unread: true,
-  //         actions: ["Accepter", "Refuser"]
-  //     },
-  //     {
-  //         id: 3,
-  //         type: "like",
-  //         icon: "fas fa-heart",
-  //         title: "Votre publication a été aimée",
-  //         text: "Kai Tanaka a aimé votre publication 'L'avenir de l'IA conversationnelle'.",
-  //         time: "Il y a 1 heure",
-  //         timestamp: new Date(Date.now() - 60 * 60 * 1000),
-  //         unread: true,
-  //         actions: ["Voir", "Remercier"]
-  //     },
-  //     {
-  //         id: 4,
-  //         type: "comment",
-  //         icon: "fas fa-comment-dots",
-  //         title: "Nouveau commentaire",
-  //         text: "Marcus Rivera a commenté votre publication : 'Excellent article ! Les perspectives sont passionnantes.'",
-  //         time: "Il y a 2 heures",
-  //         timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),
-  //         unread: false,
-  //         actions: ["Voir", "Répondre"]
-  //     },
-  //     {
-  //         id: 5,
-  //         type: "system",
-  //         icon: "fas fa-broadcast-tower",
-  //         title: "Mise à jour système disponible",
-  //         text: "Une nouvelle version de Nexus Chat (v2.5.0) est disponible. Mettez à jour pour bénéficier des nouvelles fonctionnalités.",
-  //         time: "Il y a 3 heures",
-  //         timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000),
-  //         unread: false,
-  //         actions: ["Mettre à jour", "Plus tard"]
-  //     },
-  //     {
-  //         id: 6,
-  //         type: "message",
-  //         icon: "fas fa-comments",
-  //         title: "Nouveau message de groupe",
-  //         text: "Nouveau message dans 'Équipe Dev' de Lena Kowalski : 'La réunion est reportée à demain 14h.'",
-  //         time: "Il y a 5 heures",
-  //         timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000),
-  //         unread: false,
-  //         actions: ["Voir", "Répondre"]
-  //     },
-  //     {
-  //         id: 7,
-  //         type: "friend",
-  //         icon: "fas fa-user-check",
-  //         title: "Demande d'ami acceptée",
-  //         text: "Emma Wilson a accepté votre demande d'ami. Vous pouvez maintenant discuter ensemble.",
-  //         time: "Il y a 1 jour",
-  //         timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000),
-  //         unread: false,
-  //         actions: ["Dire bonjour", "Voir le profil"]
-  //     },
-  //     {
-  //         id: 8,
-  //         type: "like",
-  //         icon: "fas fa-star",
-  //         title: "Votre commentaire a été aimé",
-  //         text: "Alex Johnson et 3 autres personnes ont aimé votre commentaire sur la publication 'Design d'interfaces 2024'.",
-  //         time: "Il y a 2 jours",
-  //         timestamp: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
-  //         unread: false,
-  //         actions: ["Voir", "Répondre"]
-  //     },
-  //     {
-  //         id: 9,
-  //         type: "system",
-  //         icon: "fas fa-shield-alt",
-  //         title: "Vérification de sécurité recommandée",
-  //         text: "Il est temps de mettre à jour votre mot de passe pour maintenir la sécurité de votre compte.",
-  //         time: "Il y a 3 jours",
-  //         timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-  //         unread: false,
-  //         actions: ["Mettre à jour", "Ignorer"]
-  //     },
-  //     {
-  //         id: 10,
-  //         type: "message",
-  //         icon: "fas fa-envelope",
-  //         title: "Message de bienvenue",
-  //         text: "Bienvenue sur Nexus Chat ! Découvrez toutes les fonctionnalités de notre plateforme de communication futuriste.",
-  //         time: "Il y a 1 semaine",
-  //         timestamp: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
-  //         unread: false,
-  //         actions: ["Découvrir", "Fermer"]
-  //     }
-  // ];
-
-  // // Création des particules animées
-  // document.addEventListener('DOMContentLoaded', function() {
-  //     const particlesContainer = document.getElementById('particles');
-  //     const particleCount = 15;
-
-  //     for (let i = 0; i < particleCount; i++) {
-  //         const particle = document.createElement('div');
-  //         particle.classList.add('particle');
-
-  //         const size = Math.random() * 4 + 2;
-  //         particle.style.width = `${size}px`;
-  //         particle.style.height = `${size}px`;
-
-  //         particle.style.left = `${Math.random() * 100}vw`;
-  //         particle.style.top = `${Math.random() * 100}vh`;
-
-  //         particle.style.animationDelay = `${Math.random() * 15}s`;
-
-  //         particlesContainer.appendChild(particle);
-  //     }
-
-  //     // Données et état
-  //     let notifications = [...demoNotifications];
-  //     let currentFilter = 'all';
-  //     let currentTimeFilter = 'all';
-  //     let currentTypeFilter = 'all';
-
-  //     // Références aux éléments
-  //     const notificationsList = document.getElementById('notificationsList');
-  //     const emptyState = document.getElementById('emptyState');
-  //     const unreadBadge = document.getElementById('unreadBadge');
-  //     const totalCount = document.getElementById('totalCount');
-  //     const messageCount = document.getElementById('messageCount');
-  //     const friendCount = document.getElementById('friendCount');
-  //     const likeCount = document.getElementById('likeCount');
-
-  //     // Initialiser les statistiques
-  //     updateStats();
-
-  //     // Afficher les notifications
-  //     displayNotifications();
-
-  //     // Navigation par type de statistiques
-  //     const statItems = document.querySelectorAll('.stat-item');
-
-  //     statItems.forEach(item => {
-  //         item.addEventListener('click', function() {
-  //             const type = this.dataset.type;
-
-  //             // Mettre à jour la sélection
-  //             statItems.forEach(stat => stat.classList.remove('active'));
-  //             this.classList.add('active');
-
-  //             // Filtrer par type
-  //             currentTypeFilter = type;
-  //             displayNotifications();
-
-  //             // Mettre à jour les filtres
-  //             updateFilterCheckboxes();
-  //         });
-  //     });
-
-  //     // Filtres
-  //     const filterOptions = document.querySelectorAll('.filter-option');
-
-  //     filterOptions.forEach(option => {
-  //         option.addEventListener('click', function() {
-  //             const filter = this.dataset.filter;
-
-  //             // Mettre à jour la sélection
-  //             filterOptions.forEach(opt => {
-  //                 const checkbox = opt.querySelector('.filter-checkbox');
-  //                 checkbox.classList.remove('checked');
-  //                 opt.classList.remove('active');
-  //             });
-
-  //             this.querySelector('.filter-checkbox').classList.add('checked');
-  //             this.classList.add('active');
-
-  //             // Appliquer le filtre
-  //             currentFilter = filter;
-  //             displayNotifications();
-
-  //             // Mettre à jour les statistiques
-  //             updateStats();
-  //         });
-  //     });
-
-  //     // Filtres temporels
-  //     const timeFilterBtns = document.querySelectorAll('.time-filter-btn');
-
-  //     timeFilterBtns.forEach(btn => {
-  //         btn.addEventListener('click', function() {
-  //             const time = this.dataset.time;
-
-  //             // Mettre à jour la sélection
-  //             timeFilterBtns.forEach(b => b.classList.remove('active'));
-  //             this.classList.add('active');
-
-  //             // Appliquer le filtre temporel
-  //             currentTimeFilter = time;
-  //             displayNotifications();
-  //         });
-  //     });
-
-  //     // Actions rapides
-  //     const markAllReadBtn = document.getElementById('markAllReadBtn');
-  //     const clearAllBtn = document.getElementById('clearAllBtn');
-  //     const settingsBtn = document.getElementById('settingsBtn');
-  //     const pauseBtn = document.getElementById('pauseBtn');
-  //     const refreshBtn = document.getElementById('refreshBtn');
-  //     const newNotificationBtn = document.getElementById('newNotificationBtn');
-
-  //     markAllReadBtn.addEventListener('click', function() {
-  //         // Marquer toutes les notifications comme lues
-  //         notifications.forEach(notification => {
-  //             notification.unread = false;
-  //         });
-
-  //         // Mettre à jour l'affichage
-  //         displayNotifications();
-  //         updateStats();
-
-  //         // Afficher une confirmation
-  //         showNotification("Toutes les notifications ont été marquées comme lues");
-  //     });
-
-  //     clearAllBtn.addEventListener('click', function() {
-  //         if (notifications.length === 0) {
-  //             showNotification("Aucune notification à effacer");
-  //             return;
-  //         }
-
-  //         if (confirm("Êtes-vous sûr de vouloir effacer toutes les notifications ? Cette action est irréversible.")) {
-  //             notifications = [];
-  //             displayNotifications();
-  //             updateStats();
-  //             showNotification("Toutes les notifications ont été effacées");
-  //         }
-  //     });
-
-  //     settingsBtn.addEventListener('click', function() {
-  //         alert("Ouverture des paramètres de notification...");
-  //         // Dans une vraie application, on redirigerait vers la page des paramètres
-  //     });
-
-  //     pauseBtn.addEventListener('click', function() {
-  //         const originalText = this.innerHTML;
-  //         this.innerHTML = '<i class="fas fa-check"></i> Notifications en pause (1h)';
-  //         this.style.background = 'rgba(255, 170, 0, 0.1)';
-  //         this.style.color = 'var(--warning)';
-
-  //         showNotification("Notifications en pause pour 1 heure");
-
-  //         setTimeout(() => {
-  //             this.innerHTML = originalText;
-  //             this.style.background = '';
-  //             this.style.color = '';
-  //             showNotification("Notifications réactivées");
-  //         }, 5000); // 5 secondes pour la démo (au lieu de 1 heure)
-  //     });
-
-  //     refreshBtn.addEventListener('click', function() {
-  //         // Animation de rotation
-  //         this.style.transition = 'transform 0.5s ease';
-  //         this.style.transform = 'rotate(360deg)';
-
-  //         // Simuler un rechargement
-  //         setTimeout(() => {
-  //             this.style.transform = 'rotate(0deg)';
-  //             showNotification("Notifications actualisées");
-  //         }, 500);
-  //     });
-
-  //     newNotificationBtn.addEventListener('click', function() {
-  //         // Ajouter une nouvelle notification de démonstration
-  //         const newId = notifications.length > 0 ? Math.max(...notifications.map(n => n.id)) + 1 : 1;
-
-  //         const newNotification = {
-  //             id: newId,
-  //             type: "message",
-  //             icon: "fas fa-comment",
-  //             title: "Notification de test",
-  //             text: "Ceci est une notification de test générée pour démonstration.",
-  //             time: "À l'instant",
-  //             timestamp: new Date(),
-  //             unread: true,
-  //             actions: ["Voir", "Fermer"]
-  //         };
-
-  //         notifications.unshift(newNotification);
-  //         displayNotifications();
-  //         updateStats();
-
-  //         showNotification("Nouvelle notification ajoutée");
-  //     });
-
-  //     // Gestion du modal
-  //     const notificationModal = document.getElementById('notificationModal');
-  //     const closeModal = document.getElementById('closeModal');
-  //     const modalMarkAsRead = document.getElementById('modalMarkAsRead');
-  //     const modalAction = document.getElementById('modalAction');
-
-  //     let currentModalNotification = null;
-
-  //     function openNotificationModal(notification) {
-  //         currentModalNotification = notification;
-
-  //         // Remplir le modal
-  //         document.getElementById('modalTitle').textContent = notification.title;
-  //         document.getElementById('modalTime').textContent = notification.time;
-  //         document.getElementById('modalBody').textContent = notification.text;
-
-  //         // Mettre à jour l'icône
-  //         const modalIcon = document.getElementById('modalIcon');
-  //         modalIcon.className = `notification-modal-icon ${notification.type}`;
-  //         modalIcon.innerHTML = `<i class="${notification.icon}"></i>`;
-
-  //         // Mettre à jour le bouton d'action
-  //         if (notification.actions && notification.actions.length > 0) {
-  //             modalAction.innerHTML = `<i class="fas fa-external-link-alt"></i> ${notification.actions[0]}`;
-  //         }
-
-  //         // Afficher le modal
-  //         notificationModal.classList.add('active');
-  //         document.body.style.overflow = 'hidden';
-  //     }
-
-  //     function closeNotificationModal() {
-  //         notificationModal.classList.remove('active');
-  //         document.body.style.overflow = 'auto';
-  //         currentModalNotification = null;
-  //     }
-
-  //     closeModal.addEventListener('click', closeNotificationModal);
-
-  //     modalMarkAsRead.addEventListener('click', function() {
-  //         if (currentModalNotification) {
-  //             // Marquer comme lu
-  //             const notificationIndex = notifications.findIndex(n => n.id === currentModalNotification.id);
-  //             if (notificationIndex !== -1) {
-  //                 notifications[notificationIndex].unread = false;
-  //                 displayNotifications();
-  //                 updateStats();
-  //                 showNotification("Notification marquée comme lue");
-  //             }
-  //         }
-  //         closeNotificationModal();
-  //     });
-
-  //     modalAction.addEventListener('click', function() {
-  //         if (currentModalNotification) {
-  //             // Action selon le type de notification
-  //             showNotification(`Action "${currentModalNotification.actions[0]}" exécutée`);
-
-  //             // Si c'est une notification non lue, la marquer comme lue
-  //             if (currentModalNotification.unread) {
-  //                 const notificationIndex = notifications.findIndex(n => n.id === currentModalNotification.id);
-  //                 if (notificationIndex !== -1) {
-  //                     notifications[notificationIndex].unread = false;
-  //                     displayNotifications();
-  //                     updateStats();
-  //                 }
-  //             }
-  //         }
-  //         closeNotificationModal();
-  //     });
-
-  //     // Fermer le modal en cliquant à l'extérieur
-  //     notificationModal.addEventListener('click', function(event) {
-  //         if (event.target === notificationModal) {
-  //             closeNotificationModal();
-  //         }
-  //     });
-
-  //     // Fonctions d'aide
-  //     function displayNotifications() {
-  //         // Filtrer les notifications
-  //         let filteredNotifications = [...notifications];
-
-  //         // Filtrer par type (statistiques)
-  //         if (currentTypeFilter !== 'all') {
-  //             filteredNotifications = filteredNotifications.filter(notification => {
-  //                 if (currentTypeFilter === 'message') {
-  //                     return notification.type === 'message';
-  //                 } else if (currentTypeFilter === 'friend') {
-  //                     return notification.type === 'friend';
-  //                 } else if (currentTypeFilter === 'like') {
-  //                     return notification.type === 'like' || notification.type === 'comment';
-  //                 } else if (currentTypeFilter === 'system') {
-  //                     return notification.type === 'system';
-  //                 }
-  //                 return true;
-  //             });
-  //         }
-
-  //         // Filtrer par état (lu/non lu)
-  //         if (currentFilter === 'unread') {
-  //             filteredNotifications = filteredNotifications.filter(n => n.unread);
-  //         } else if (currentFilter === 'messages') {
-  //             filteredNotifications = filteredNotifications.filter(n => n.type === 'message');
-  //         } else if (currentFilter === 'social') {
-  //             filteredNotifications = filteredNotifications.filter(n => 
-  //                 n.type === 'friend' || n.type === 'like' || n.type === 'comment'
-  //             );
-  //         } else if (currentFilter === 'system') {
-  //             filteredNotifications = filteredNotifications.filter(n => n.type === 'system');
-  //         }
-
-  //         // Filtrer par temps
-  //         const now = new Date();
-  //         if (currentTimeFilter === 'today') {
-  //             const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  //             filteredNotifications = filteredNotifications.filter(n => n.timestamp >= startOfDay);
-  //         } else if (currentTimeFilter === 'week') {
-  //             const startOfWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
-  //             filteredNotifications = filteredNotifications.filter(n => n.timestamp >= startOfWeek);
-  //         } else if (currentTimeFilter === 'month') {
-  //             const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  //             filteredNotifications = filteredNotifications.filter(n => n.timestamp >= startOfMonth);
-  //         } else if (currentTimeFilter === 'older') {
-  //             const oneMonthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
-  //             filteredNotifications = filteredNotifications.filter(n => n.timestamp < oneMonthAgo);
-  //         }
-
-  //         // Vider la liste
-  //         notificationsList.innerHTML = '';
-
-  //         // Grouper par date
-  //         const groupedNotifications = groupNotificationsByDate(filteredNotifications);
-
-  //         // Afficher les groupes
-  //         if (Object.keys(groupedNotifications).length === 0) {
-  //             emptyState.style.display = 'block';
-  //         } else {
-  //             emptyState.style.display = 'none';
-
-  //             Object.keys(groupedNotifications).forEach(dateKey => {
-  //                 const group = groupedNotifications[dateKey];
-
-  //                 // Créer l'en-tête du groupe
-  //                 const groupHeader = document.createElement('div');
-  //                 groupHeader.className = 'group-header';
-  //                 groupHeader.innerHTML = `
-  //                     <div class="group-date">${dateKey}</div>
-  //                     <div class="group-count">${group.length}</div>
-  //                 `;
-
-  //                 notificationsList.appendChild(groupHeader);
-
-  //                 // Ajouter chaque notification du groupe
-  //                 group.forEach(notification => {
-  //                     const notificationElement = createNotificationElement(notification);
-  //                     notificationsList.appendChild(notificationElement);
-  //                 });
-  //             });
-  //         }
-  //     }
-
-  //     function groupNotificationsByDate(notifications) {
-  //         const groups = {};
-
-  //         notifications.forEach(notification => {
-  //             const date = notification.timestamp;
-  //             let dateKey;
-
-  //             // Déterminer le libellé de la date
-  //             const now = new Date();
-  //             const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  //             const yesterday = new Date(today);
-  //             yesterday.setDate(yesterday.getDate() - 1);
-
-  //             if (date >= today) {
-  //                 dateKey = "Aujourd'hui";
-  //             } else if (date >= yesterday) {
-  //                 dateKey = "Hier";
-  //             } else {
-  //                 // Formater la date en français
-  //                 dateKey = date.toLocaleDateString('fr-FR', { 
-  //                     weekday: 'long',
-  //                     day: 'numeric',
-  //                     month: 'long'
-  //                 });
-
-  //                 // Capitaliser le premier caractère
-  //                 dateKey = dateKey.charAt(0).toUpperCase() + dateKey.slice(1);
-  //             }
-
-  //             // Ajouter au groupe
-  //             if (!groups[dateKey]) {
-  //                 groups[dateKey] = [];
-  //             }
-  //             groups[dateKey].push(notification);
-  //         });
-
-  //         return groups;
-  //     }
-
-  //     function createNotificationElement(notification) {
-  //         const element = document.createElement('div');
-  //         element.className = `notification-item ${notification.unread ? 'unread' : ''}`;
-  //         element.dataset.id = notification.id;
-
-  //         // Déterminer la classe CSS pour l'icône
-  //         let iconClass = 'notification-icon ';
-  //         if (notification.type === 'message') iconClass += 'message';
-  //         else if (notification.type === 'friend') iconClass += 'friend';
-  //         else if (notification.type === 'like') iconClass += 'like';
-  //         else if (notification.type === 'comment') iconClass += 'comment';
-  //         else if (notification.type === 'system') iconClass += 'system';
-
-  //         element.innerHTML = `
-  //             <div class="${iconClass}">
-  //                 <i class="${notification.icon}"></i>
-  //             </div>
-
-  //             <div class="notification-content">
-  //                 <div class="notification-header">
-  //                     <div class="notification-title">${notification.title}</div>
-  //                     <div class="notification-time">${notification.time}</div>
-  //                 </div>
-
-  //                 <div class="notification-text">${notification.text}</div>
-
-  //                 ${notification.actions && notification.actions.length > 0 ? `
-  //                     <div class="notification-actions">
-  //                         ${notification.actions.map((action, index) => `
-  //                             <button class="notification-btn ${index === 0 ? 'primary' : 'secondary'}" data-action="${action}">
-  //                                 ${action}
-  //                             </button>
-  //                         `).join('')}
-  //                         <button class="notification-btn secondary" data-action="delete">
-  //                             <i class="fas fa-trash"></i>
-  //                         </button>
-  //                     </div>
-  //                 ` : ''}
-  //             </div>
-  //         `;
-
-  //         // Ajouter les événements
-  //         element.addEventListener('click', function(e) {
-  //             // Ne pas ouvrir le modal si on a cliqué sur un bouton d'action
-  //             if (!e.target.closest('.notification-btn')) {
-  //                 openNotificationModal(notification);
-  //             }
-  //         });
-
-  //         // Gestion des boutons d'action
-  //         const actionButtons = element.querySelectorAll('.notification-btn');
-  //         actionButtons.forEach(button => {
-  //             button.addEventListener('click', function(e) {
-  //                 e.stopPropagation(); // Empêcher l'ouverture du modal
-
-  //                 const action = this.dataset.action;
-  //                 handleNotificationAction(notification.id, action);
-  //             });
-  //         });
-
-  //         return element;
-  //     }
-
-  //     function handleNotificationAction(notificationId, action) {
-  //         const notificationIndex = notifications.findIndex(n => n.id === notificationId);
-  //         if (notificationIndex === -1) return;
-
-  //         const notification = notifications[notificationIndex];
-
-  //         switch(action) {
-  //             case 'Voir':
-  //             case 'Accepter':
-  //             case 'Répondre':
-  //             case 'Remercier':
-  //             case 'Mettre à jour':
-  //             case 'Dire bonjour':
-  //             case 'Découvrir':
-  //                 showNotification(`Action "${action}" exécutée pour "${notification.title}"`);
-
-  //                 // Marquer comme lu si c'était non lu
-  //                 if (notification.unread) {
-  //                     notifications[notificationIndex].unread = false;
-  //                     displayNotifications();
-  //                     updateStats();
-  //                 }
-  //                 break;
-
-  //             case 'Refuser':
-  //             case 'Plus tard':
-  //             case 'Ignorer':
-  //             case 'Fermer':
-  //                 showNotification(`Action "${action}" exécutée pour "${notification.title}"`);
-
-  //                 // Marquer comme lu si c'était non lu
-  //                 if (notification.unread) {
-  //                     notifications[notificationIndex].unread = false;
-  //                     displayNotifications();
-  //                     updateStats();
-  //                 }
-  //                 break;
-
-  //             case 'delete':
-  //                 if (confirm("Supprimer cette notification ?")) {
-  //                     notifications.splice(notificationIndex, 1);
-  //                     displayNotifications();
-  //                     updateStats();
-  //                     showNotification("Notification supprimée");
-  //                 }
-  //                 break;
-  //         }
-  //     }
-
-  //     function updateStats() {
-  //         // Compter les notifications par type
-  //         const total = notifications.length;
-  //         const unread = notifications.filter(n => n.unread).length;
-  //         const messages = notifications.filter(n => n.type === 'message').length;
-  //         const friends = notifications.filter(n => n.type === 'friend').length;
-  //         const likes = notifications.filter(n => n.type === 'like' || n.type === 'comment').length;
-  //         const systems = notifications.filter(n => n.type === 'system').length;
-
-  //         // Mettre à jour les compteurs
-  //         totalCount.textContent = total;
-  //         messageCount.textContent = messages;
-  //         friendCount.textContent = friends;
-  //         likeCount.textContent = likes;
-
-  //         // Mettre à jour le badge dans le header
-  //         unreadBadge.textContent = unread;
-
-  //         // Mettre à jour les compteurs de filtres
-  //         document.getElementById('filterAllCount').textContent = total;
-  //         document.getElementById('filterUnreadCount').textContent = unread;
-  //         document.getElementById('filterMessagesCount').textContent = messages;
-  //         document.getElementById('filterSocialCount').textContent = friends + likes;
-  //         document.getElementById('filterSystemCount').textContent = systems;
-  //     }
-
-  //     function updateFilterCheckboxes() {
-  //         // Cette fonction met à jour les cases à cocher en fonction du filtre de type
-  //         // Pour l'instant, nous gardons les filtres séparés
-  //     }
-
-  //     function showNotification(message) {
-  //         // Créer une notification temporaire
-  //         const notification = document.createElement('div');
-  //         notification.style.position = 'fixed';
-  //         notification.style.bottom = '20px';
-  //         notification.style.right = '20px';
-  //         notification.style.background = 'var(--success)';
-  //         notification.style.color = 'var(--primary)';
-  //         notification.style.padding = '15px 20px';
-  //         notification.style.borderRadius = '10px';
-  //         notification.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
-  //         notification.style.zIndex = '1000';
-  //         notification.style.display = 'flex';
-  //         notification.style.alignItems = 'center';
-  //         notification.style.gap = '10px';
-  //         notification.style.fontWeight = '600';
-  //         notification.innerHTML = `
-  //             <i class="fas fa-check-circle"></i>
-  //             ${message}
-  //         `;
-
-  //         document.body.appendChild(notification);
-
-  //         // Animation d'apparition
-  //         notification.style.transform = 'translateY(100px)';
-  //         notification.style.opacity = '0';
-
-  //         setTimeout(() => {
-  //             notification.style.transition = 'all 0.5s ease';
-  //             notification.style.transform = 'translateY(0)';
-  //             notification.style.opacity = '1';
-  //         }, 10);
-
-  //         // Disparition après 3 secondes
-  //         setTimeout(() => {
-  //             notification.style.transform = 'translateY(100px)';
-  //             notification.style.opacity = '0';
-
-  //             setTimeout(() => {
-  //                 document.body.removeChild(notification);
-  //             }, 500);
-  //         }, 3000);
-  //     }
-  // });
+  document.addEventListener('DOMContentLoaded', function() {
+    // Création des particules animées
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 20;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+
+      const size = Math.random() * 6 + 2;
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+
+      particle.style.left = `${Math.random() * 100}vw`;
+      particle.style.top = `${Math.random() * 100}vh`;
+
+      particle.style.animationDelay = `${Math.random() * 15}s`;
+      particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+      particle.style.opacity = `${Math.random() * 0.3 + 0.1}`;
+
+      particlesContainer.appendChild(particle);
+    }
+
+    // Menu mobile - toggle navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        navLinks.classList.toggle('show');
+        const icon = this.querySelector('i');
+        if (navLinks.classList.contains('show')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+    }
+
+    // Fermer le menu mobile au clic sur un lien
+    const navItems = document.querySelectorAll('.nav-links a');
+    navItems.forEach(item => {
+      item.addEventListener('click', function() {
+        if (window.innerWidth <= 880) {
+          navLinks.classList.remove('show');
+          const icon = menuToggle.querySelector('i');
+          if (icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
+
+    // Gestion des statistiques (démonstration)
+    const statItems = document.querySelectorAll('.stat-item');
+    statItems.forEach(item => {
+      item.addEventListener('click', function() {
+        statItems.forEach(stat => stat.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Gestion des filtres
+    const filterOptions = document.querySelectorAll('.filter-option');
+    filterOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        filterOptions.forEach(opt => {
+          const checkbox = opt.querySelector('.filter-checkbox');
+          checkbox.classList.remove('checked');
+          opt.classList.remove('active');
+        });
+
+        this.querySelector('.filter-checkbox').classList.add('checked');
+        this.classList.add('active');
+      });
+    });
+
+    // Gestion des filtres temporels
+    const timeFilterBtns = document.querySelectorAll('.time-filter-btn');
+    timeFilterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        timeFilterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Ajustement au redimensionnement
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 880 && navLinks && navLinks.classList.contains('show')) {
+        navLinks.classList.remove('show');
+        const icon = menuToggle.querySelector('i');
+        if (icon) {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      }
+    });
+  });
   </script>
 </body>
 

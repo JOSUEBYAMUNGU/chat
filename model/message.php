@@ -4,6 +4,8 @@ session_start();
 
 @$id = $_SESSION['id'];
 @$receiver_id = $_GET['id'];
+if (isset($_SESSION['id'])) {
+    
 
 $select_user = $pdo -> prepare("SELECT * FROM users WHERE id = ?");
 $select_user -> execute([$id]);
@@ -50,4 +52,12 @@ $notif=$receiver ["nom"];
     header("location: index.php?route=message&id=$receiver_id");
     
 }
+
+
+
+}else{
+    header("location:index.php?route=home");
+}
+
+
 ?>
